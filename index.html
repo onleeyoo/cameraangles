@@ -27,7 +27,7 @@
 (()=>{const U='https://dmpfjmcxnvslzsjvhmjh.supabase.co/rest/v1/',K='sb_publishable_b5QV7bNDUPFeE9l0qCDmbg_lu8CW3CD',H={'apikey':K,'Content-Type':'application/json'};
  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
  const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
- window.FEATS=[['sb','콘티 스토리보드','씬·컷, 컷 라벨·셋업 자동, PDF 콘티, ZIP'],['pmod','AI 모델별 프롬프트','Higgsfield·Kling·Veo·Runway·Sora·Midjourney 형식'],['rig','장비별 무빙','지미집·짐벌·스테디캠·슬라이더·드론']];
+ window.FEATS=[['sb','콘티 스토리보드','씬·컷, 컷 라벨·셋업 자동, PDF 콘티, ZIP, 프로젝트 폴더, 움직이는 컷'],['pmod','AI 모델별 프롬프트','Higgsfield·Kling·Veo·Runway·Sora·Midjourney 형식'],['rig','장비별 무빙','지미집·짐벌·스테디캠·슬라이더·드론'],['mcam','멀티캠','카메라 최대 4대, 멀티뷰, 탑뷰에 전부 표시'],['expo','노출 시뮬레이션','조리개·셔터·ISO·ND → 밝기·심도·노이즈, 노출 HUD'],['light','조명','키라이트 방향·높이·세기·색온도, 얼굴 lux, 조언'],['look','룩','Log · 필름룩 · AI 가이드(회색 블록아웃)'],['set','장소 · 소품','스튜디오·무대·카페·거리, 의자·테이블 등 배치']];
  let REMOTE={};try{REMOTE=JSON.parse(ls('ca-flags-cache')||'{}')}catch(e){}
  let LOCAL={};try{LOCAL=JSON.parse(ls('ca-flags-local')||'{}')}catch(e){}
  const ADMIN=!!ls('ca-admin')&&ls('ca-admin-on')==='1';window.ADMIN=ADMIN;
@@ -262,6 +262,30 @@ body:not([data-ar="169"]) .view{background:#141518}
 .more{margin:0 2px}.more .cf{margin-top:6px}
 .qlab{display:flex;align-items:center;gap:10px}.pmod[hidden]{display:none}.pmod{margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;min-height:32px;padding:4px 28px 4px 10px;border-radius:10px}
 .sbg.mood .tw img{max-height:none}
+.ocam rect,.ocam path{fill:var(--sub);opacity:.75}.ocam{cursor:pointer}.ocam:hover rect,.ocam:hover path{fill:#f2a93b;opacity:1}.ocl{font:700 10px "Noto Sans KR",sans-serif;fill:var(--sub)}.ocl.cur{fill:#f2a93b}
+.prop rect{fill:#b9a27f;stroke:var(--ink);stroke-width:1.2}.prop.on rect{fill:#f2a93b}.prop{cursor:grab}
+.lt circle:not([fill]){fill:#f3b22a;stroke:#b37b0d;stroke-width:1.2}.lt path{stroke:#e39a12;stroke-width:2;stroke-linecap:round}.lt{cursor:grab}.lray{stroke:#f3b22a;stroke-width:1.5;stroke-dasharray:3 4}
+.lhud{position:absolute;right:10px;top:10px;z-index:3;max-width:min(330px,60%);background:rgba(12,13,16,.72);color:#fff;border-radius:12px;padding:8px 10px;font:12px/1.35 "Noto Sans KR",sans-serif;pointer-events:none;backdrop-filter:blur(4px)}.lhud[hidden]{display:none}
+.lh1{font:600 12px ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lh1 b{color:#8ee08e}.lh1 b.bad{color:#ff8a7a}
+.lh2{display:flex;gap:10px;align-items:center;margin-top:6px}.lh2 svg{width:96px;height:34px;flex:none;background:rgba(255,255,255,.06);border-radius:4px}.lh2 rect{fill:rgba(255,255,255,.85)}
+.lh2 dl{display:grid;grid-template-columns:auto auto;gap:0 8px;margin:0;font-size:11px}.lh2 dt{opacity:.7}.lh2 dd{margin:0;text-align:right;font-family:ui-monospace,Menlo,monospace}
+.lh3{margin-top:6px;font-weight:700;font-size:12px;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.1)}.lh3.warn{background:rgba(242,169,59,.9);color:#1b1305}.lh3.ok{background:rgba(70,170,90,.85)}
+.ltabs{position:absolute;left:10px;top:10px;z-index:3;display:flex;gap:4px}.ltabs button{font:800 12px "Noto Sans KR",sans-serif;height:30px;min-width:34px;padding:0 10px;border-radius:9px;border:0;background:rgba(12,13,16,.62);color:#fff;cursor:pointer}.ltabs button[aria-pressed=true]{background:#f2a93b;color:#141518}
+.lab{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.lbx{border:1px solid var(--chip);border-radius:14px;background:var(--bg)}.lbx>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:11px 14px}.lbx>summary::-webkit-details-marker{display:none}.lbx>summary b{font-size:15px}.lbx>summary small{color:var(--sub);font-size:12px;flex:1}.lbx>summary em{font-style:normal;font-size:10.5px;font-weight:800;color:#6d4ae8;background:rgba(109,74,232,.12);border-radius:6px;padding:1px 6px}
+.lbx>summary::after{content:'▾';color:var(--sub);font-size:12px}.lbx[open]>summary::after{content:'▴'}
+.lbb{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.lchips{display:flex;flex-wrap:wrap;gap:5px}.lchips button{font:inherit;font-size:12.5px;font-weight:700;height:32px;padding:0 11px;border-radius:10px;border:1px solid var(--chip);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.lchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lchips button i{font-style:normal;opacity:.6;font-weight:600}.lchips button i:hover{opacity:1}
+.lstps{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lstp{background:var(--card);border-radius:11px;padding:7px 9px}.lstp>span{display:block;font-size:11.5px;color:var(--sub)}.lstp>div{display:flex;align-items:center;justify-content:space-between;gap:4px}.lstp b{font-size:17px;font-weight:800}.lstp button{width:30px;height:30px;border-radius:9px;border:1px solid var(--chip);background:var(--bg);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.lrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lbtn{font:inherit;font-size:13px;font-weight:700;height:34px;padding:0 13px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}.lchk{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.lsld{display:grid;grid-template-columns:52px 1fr 78px;align-items:center;gap:8px;font-size:12.5px;color:var(--sub)}.lsld b{color:var(--ink);font-size:12.5px;text-align:right}.lsld input{width:100%;accent-color:#e5322d}
+.lhint{margin:0;font-size:12px;color:var(--sub);line-height:1.5}.ladv{margin:0;font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:9px;background:var(--card)}.ladv.warn{background:#fbe7c4;color:#6b4204}.ladv.ok{background:#dff3e2;color:#1d5a2a}
+.lguide{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.lguide[hidden]{display:none}.lguide label{display:flex;align-items:center;gap:6px;font-size:12.5px}.lguide input[type=color]{width:34px;height:28px;border:1px solid var(--chip);border-radius:8px;padding:2px;background:var(--bg)}
+.lprops{display:flex;flex-wrap:wrap;gap:5px}.lprops button,.lpsel button{font:inherit;font-size:12px;font-weight:600;height:30px;padding:0 10px;border-radius:9px;border:1px dashed var(--chip);background:var(--bg);color:var(--ink);cursor:pointer}.lpsel{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}.lpsel[hidden]{display:none}.lpsel span{flex:1}
+@media (max-width:1080px){.lhud{max-width:62%;font-size:10.5px;padding:5px 7px;top:8px;right:8px}.lh1{font-size:10px}.lh2{display:none}.lh3{font-size:10.5px;margin-top:4px;padding:3px 6px}.ltabs button{height:26px;font-size:11px;padding:0 8px}}
+
+.sbprj{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.sbprj label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub)}.sbprj select{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--chip);background:var(--bg);color:var(--ink);border-radius:9px;padding:6px 26px 6px 10px}.sbprj button{font:inherit;font-size:12.5px;font-weight:600;height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--chip);background:var(--bg);color:var(--ink);cursor:pointer}.sbprj button:disabled{opacity:.4}
+.anw{position:relative;display:flex;justify-content:center;width:100%;background:#141518}.anw img{max-width:100%;max-height:180px;object-fit:contain}.anw i{position:absolute;left:6px;bottom:6px;font:800 10px sans-serif;font-style:normal;background:#e5322d;color:#fff;border-radius:5px;padding:2px 6px}
 .sbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .sbg .empty{grid-column:1/-1;margin:0;padding:26px 10px;text-align:center;color:var(--sub);font-size:14px;background:var(--card);border-radius:16px}
 .cut{background:var(--card);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
@@ -480,7 +504,7 @@ function boot(){
  if(!window.THREE||booted)return;booted=1;
  if(!window.FEAT('rig')){const mo=G.find(g=>g.k==='move').o;mo.splice(mo.findIndex(o=>o[4]==='jib'))}
  const V=(x,y,z)=>new THREE.Vector3(x,y,z),UP=V(0,1,0);
- const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
  const S=new THREE.Scene(),BG=0xdcdde2;S.background=new THREE.Color(BG);S.fog=new THREE.Fog(BG,16,55);
  const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.75});
  const add=(g,m,p,o={})=>{const x=new THREE.Mesh(g,m);x.position.set(...p);if(o.s)x.scale.set(...o.s);if(o.r)x.rotation.set(...o.r);x.castShadow=o.cs!==false;x.receiveShadow=true;(o.to||S).add(x);return x};
@@ -591,7 +615,7 @@ function boot(){
  const comp=()=>{if(!LOOK.yaw&&!LOOK.pitch&&!AIMP)return null;const c=solve(sel,W/H,0);aim(c,W,H);const p=base(sel,W/H,free).T.project(cam),hx=p.x<-.2?'l':p.x>.2?'r':'',vy=p.y>.25?'t':p.y<-.25?'b':'';if(!hx&&!vy)return null;
   const K={l:[T('left'),'Left','on the left third of the frame, negative space on the right'],r:[T('right'),'Right','on the right third of the frame, negative space on the left'],t:[T('top_'),'Top','placed high in the frame'],b:[T('bottom'),'Bottom','placed low in the frame with headroom above']};
   const ks=[hx,vy].filter(Boolean);return[T('posPre')+ks.map(k=>K[k][0]).join('·')+T('posSuf'),'Subject '+ks.map(k=>K[k][1]).join('-'),'subject positioned '+ks.map(k=>K[k][2]).join(', ')]};
- const names=s=>{const a=ORD.map(k=>k==='lens'&&s.fl?[s.fl+'mm',s.fl+'mm',s.fl+'mm','shot on a '+s.fl+'mm lens',s.fl]:opt(k,s)).filter(o=>o[4]!==null);const ks=ORD.filter(k=>k==='move'?opt(k,s)[4]!==null:1),loc=(k,o)=>k==='lens'?o[1]:LANG==='ko'?o[0]:LANG==='en'?o[2]:JA[k][s[k]];const r={ko:a.map((o,i)=>loc(ks[i],o)).join(' · '),en:a.map(o=>o[2]).join(' · '),pr:a.map(o=>o[3]).join(', ')};const C=CASTS[s.cast||'w'];r.P={cast:C[2],o:Object.fromEntries(ks.map((k,i)=>[k,a[i][3]])),ex:[]};r.ko=CAST_L[LANG][s.cast||'w']+' · '+r.ko;r.en=C[1]+' · '+r.en;r.pr=C[2]+', '+r.pr;if(s===sel&&TILT){const a=Math.abs(TILT);r.ko+=' · '+T('tilt')+' '+(TILT>0?T('right'):T('left'))+' '+a+'°';r.en+=' · Tilt '+a+'°';r.pr+=', dutch angle, camera tilted '+a+' degrees '+(TILT>0?'clockwise':'counterclockwise');r.P.ex.push('dutch angle, camera tilted '+a+' degrees')}const q=s===sel&&comp();if(q){r.ko+=' · '+q[0];r.en+=' · '+q[1];r.pr+=', '+q[2];r.P.ex.push(q[2])}return r};
+ const names=s=>{const a=ORD.map(k=>k==='lens'&&s.fl?[s.fl+'mm',s.fl+'mm',s.fl+'mm','shot on a '+s.fl+'mm lens',s.fl]:opt(k,s)).filter(o=>o[4]!==null);const ks=ORD.filter(k=>k==='move'?opt(k,s)[4]!==null:1),loc=(k,o)=>k==='lens'?o[1]:LANG==='ko'?o[0]:LANG==='en'?o[2]:JA[k][s[k]];const r={ko:a.map((o,i)=>loc(ks[i],o)).join(' · '),en:a.map(o=>o[2]).join(' · '),pr:a.map(o=>o[3]).join(', ')};const C=CASTS[s.cast||'w'];r.P={cast:C[2],o:Object.fromEntries(ks.map((k,i)=>[k,a[i][3]])),ex:[]};r.ko=CAST_L[LANG][s.cast||'w']+' · '+r.ko;r.en=C[1]+' · '+r.en;r.pr=C[2]+', '+r.pr;if(s===sel&&TILT){const a=Math.abs(TILT);r.ko+=' · '+T('tilt')+' '+(TILT>0?T('right'):T('left'))+' '+a+'°';r.en+=' · Tilt '+a+'°';r.pr+=', dutch angle, camera tilted '+a+' degrees '+(TILT>0?'clockwise':'counterclockwise');r.P.ex.push('dutch angle, camera tilted '+a+' degrees')}const q=s===sel&&comp();if(q){r.ko+=' · '+q[0];r.en+=' · '+q[1];r.pr+=', '+q[2];r.P.ex.push(q[2])}if(s===sel&&window.__LAB){const e=window.__LAB.prEx();if(e){r.pr+=', '+e;r.P.ex.push(e)}}return r};
  let PMOD=(()=>{try{return localStorage.getItem('ca-pmod')||'base'}catch(e){return'base'}})();
  const conv=n=>{if(PMOD==='base'||!n.P)return n.pr;const P=n.P,o=P.o,two=P.cast!=='a person',who=two?'two people':'a person',cap=t=>t?t[0].toUpperCase()+t.slice(1):t,ex=P.ex.length?', '+P.ex.join(', '):'',shot=[o.size,o.angle,o.dir].filter(Boolean).join(', ')+(two?', two-shot':''),lens=o.lens||'',mv=o.move||'',arS={169:'16:9',916:'9:16',11:'1:1'}[ar];
   if(PMOD==='higgs')return `${cap(who)}, ${shot}${ex}, ${lens}. Camera motion: ${mv||'static camera, no movement'}. Cinematic, photorealistic, natural lighting.`;
@@ -651,13 +675,13 @@ function boot(){
   const [cx,cy]=sP(c.pos),hd=Math.hypot(dir.x,dir.z),sa=Math.atan2(-dir.y,hd)/D*(cx<=SX?1:1);
   const ap=c.pos.clone().addScaledVector(dir,c.pos.distanceTo(c.tgt));
   const [ax,ay]=tP(ap),[sx2,sy2]=[SX,sy(ap.y)];
-  const gc=gcen(),[gx,gy]=tP(V(gc.x,0,gc.z));document.getElementById('tdyn').innerHTML+=actors()+(SNAP?`<circle class="snap" cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="14"/>`:``)+`<line class="aim" x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}"/>`+ret(ax,ay,'a');
-  document.getElementById('sdyn').innerHTML=fovL(cx,cy,sa,Math.min(c.fov/2,80),Math.max(60,SX-cx+40))+pathS+(SNAP?`<circle class="snap" cx="${SX}" cy="${sy(FACE*HSv).toFixed(1)}" r="14"/>`:``)+`<line class="aim" x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${sx2}" y2="${sy2.toFixed(1)}"/>`+camIcon(cx,cy,sa,'s')+ret(sx2,sy2,'g');
+  const gc=gcen(),[gx,gy]=tP(V(gc.x,0,gc.z));document.getElementById('tdyn').innerHTML+=actors()+(SNAP?`<circle class="snap" cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="14"/>`:``)+`<line class="aim" x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}"/>`+ret(ax,ay,'a')+(window.__LAB?window.__LAB.topEx():'');
+  document.getElementById('sdyn').innerHTML=fovL(cx,cy,sa,Math.min(c.fov/2,80),Math.max(60,SX-cx+40))+pathS+(SNAP?`<circle class="snap" cx="${SX}" cy="${sy(FACE*HSv).toFixed(1)}" r="14"/>`:``)+`<line class="aim" x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${sx2}" y2="${sy2.toFixed(1)}"/>`+camIcon(cx,cy,sa,'s')+ret(sx2,sy2,'g')+(window.__LAB?window.__LAB.sideEx():'');
  }
 
  const tOf=(mv,s)=>{if(mv==='hand')return s;if(mv==='orbit')return(s/9)%1;const ph=s%4.4,v=Math.min(1,Math.max(0,(ph-.35)/3));return v*v*(3-2*v)};
  const stH=document.getElementById('stH'),stD=document.getElementById('stD'),fm=v=>v<10?v.toFixed(1)+'m':Math.round(v)+'m';const stat=c=>{const g=gcen();stH.textContent=fm(c.pos.y);stD.textContent=fm(Math.hypot(c.pos.x-g.x,c.pos.z-g.z))};
- const drawMain=s=>{const n=names(sel),mv=opt('move',sel)[4],x=main.getContext('2d'),c=solve(sel,W/H,mv?tOf(mv,s):0);x.drawImage(shoot(c,W,H),0,0);drawMaps(c);if(thirds){x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=Math.max(1.5,W/500);x.beginPath();for(const f of[1/3,2/3]){x.moveTo(W*f,0);x.lineTo(W*f,H);x.moveTo(0,H*f);x.lineTo(W,H*f)}x.stroke()}label(x,W,H,n.ko,n.en);stat(c)};
+ const drawMain=s=>{const n=names(sel),mv=opt('move',sel)[4],x=main.getContext('2d'),c=solve(sel,W/H,mv?tOf(mv,s):0);x.drawImage(window.__LAB?window.__LAB.frame(c,W,H,s):shoot(c,W,H),0,0);drawMaps(c);if(thirds){x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=Math.max(1.5,W/500);x.beginPath();for(const f of[1/3,2/3]){x.moveTo(W*f,0);x.lineTo(W*f,H);x.moveTo(0,H*f);x.lineTo(W,H*f)}x.stroke()}if(!(window.__LAB&&window.__LAB.mv()))label(x,W,H,n.ko,n.en);stat(c)};
  const drawStrip=()=>{const mv=opt('move',sel)[4];strip.hidden=!mv||mv==='hand';if(strip.hidden)return;const t1=mv==='orbit'?.25:1,Gp=Math.round(W*.16),w=W*2+Gp,k=w/W,x=strip.getContext('2d');strip.width=w;strip.height=H;x.fillStyle='#f1f2f5';x.fillRect(0,0,w,H);
   x.drawImage(shoot(solve(sel,W/H,0),W,H),0,0);x.drawImage(shoot(solve(sel,W/H,t1),W,H),W+Gp,0);chip(x,0,T('start'),k);chip(x,W+Gp,T('end'),k);
   const y=H/2,a=W+Gp*.18,b=W+Gp*.82,hs=Gp*.16;x.strokeStyle='#121316';x.lineWidth=Math.max(3,Gp*.05);x.lineCap='round';x.beginPath();x.moveTo(a,y);x.lineTo(b,y);x.moveTo(b-hs,y-hs);x.lineTo(b,y);x.lineTo(b-hs,y+hs);x.stroke()};
@@ -684,6 +708,7 @@ function boot(){
   else if(/^[pr]\d/.test(dragging.h)){const a=ACT[+dragging.h[1]];
    if(dragging.h[0]==='p'){const dx=p.x-TC.x,dy=p.y-TC.y,r=Math.hypot(dx,dy),d=r<3?0:dOf(r);a.x=r?dx/r*d:0;a.z=r?dy/r*d:0}
    else{const [x0,y0]=tP(V(a.x,0,a.z));a.r=Math.atan2(p.x-x0,p.y-y0)}moveActors()}
+  else if(dragging.h==='L'||/^o\d/.test(dragging.h)){window.__LAB&&window.__LAB.drag(dragging.h,p)}
   else{const T0=base(sel,W/H,free).T;
    bake();if(!AIMP)AIMP=T0.clone();
    if(dragging.h==='g'){let y=Math.max(.05,Math.min(1.9,Math.expm1(Math.max(0,(SG-p.y)/HY)*LH)));if(SNAP&&Math.abs(p.y-sy(FACE*HSv))<14)y=FACE*HSv;AIMP.y=y}
@@ -807,10 +832,11 @@ function boot(){
   const DB=new Promise((ok,no)=>{const r=indexedDB.open('ca-storyboard',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
   const idb=(mode,fn)=>DB.then(d=>new Promise((ok,no)=>{const t=d.transaction('kv',mode),st=t.objectStore('kv'),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}));
   let CUTS=[],CUR=1,MAXS=1,PJ={title:'',dir:'',nA:'',nB:''},SC={};
-  const save=()=>idb('readwrite',st=>{st.put(CUTS,'cuts');return st.put({cur:CUR,max:MAXS,pj:PJ,sc:SC},'meta')}).catch(e=>console.warn(e));
+  let PRJ=(()=>{try{return localStorage.getItem('ca-sb-proj')||'default'}catch(e){return'default'}})(),PRJS=[{id:'default',name:'기본 프로젝트'}];const KY=k=>PRJ==='default'?k:k+':'+PRJ;
+  const save=()=>idb('readwrite',st=>{st.put(CUTS,KY('cuts'));st.put(PRJS,'projects');return st.put({cur:CUR,max:MAXS,pj:PJ,sc:SC},KY('meta'))}).catch(e=>console.warn(e));
   const snap=()=>({sel:JSON.parse(JSON.stringify(sel)),ACT:ACT.map(a=>({k:a.k,x:a.x,z:a.z,r:a.r})),LOOK:{...LOOK},AIMP:AIMP?[AIMP.x,AIMP.y,AIMP.z]:null,TILT,free,F:{...F},ar,thirds:!!thirds});
   const grab=()=>{const was=lab;lab=false;drawMain(performance.now()/1000);const u=main.toDataURL('image/jpeg',.88);lab=was;drawMain(performance.now()/1000);return u};
-  const grabT=t=>{const x=main.getContext('2d');x.drawImage(shoot(solve(sel,W/H,t),W,H),0,0);const u=main.toDataURL('image/jpeg',.88);drawMain(performance.now()/1000);return u};
+  const grabT=t=>{const x=main.getContext('2d'),cc=solve(sel,W/H,t);x.drawImage(window.__LAB?window.__LAB.one(cc,W,H):shoot(cc,W,H),0,0);const u=main.toDataURL('image/jpeg',.88);drawMain(performance.now()/1000);return u};
   const restore=st=>{const S=st.sel;if(S.cast!==sel.cast)setCast(S.cast);for(const k of Object.keys(sel))delete sel[k];Object.assign(sel,S);ACT=st.ACT.map(a=>({k:a.k,x:a.x,z:a.z,r:a.r}));buildCast();
    LOOK.yaw=st.LOOK.yaw;LOOK.pitch=st.LOOK.pitch;AIMP=st.AIMP?new THREE.Vector3(...st.AIMP):null;setT(st.TILT||0);free=!!st.free;Object.assign(F,st.F||{});
    const b=document.querySelector(`#arSeg button[data-v="${st.ar}"]`);if(b&&st.ar!==ar)b.click();syncCast();req()};
@@ -853,7 +879,7 @@ function boot(){
   const photoIn=document.createElement('input');photoIn.type='file';photoIn.accept='image/*';photoIn.hidden=true;sb.append(photoIn);let photoFor=null;
 
   const card=(c,gi,su)=>{const k=code(c);const scOpts=Array.from({length:MAXS+1},(_,i)=>i+1).map(i=>`<option value="${i}"${i===c.scene?' selected':''}>S#${i}</option>`).join('');
-   const img=c.img2?`<div class="tw"><div><img src="${c.img}" alt=""><i>TOP</i></div><div><img src="${c.img2}" alt=""><i class="e">END</i></div></div>`:`<img src="${c.img}" alt="">`;
+   const img=c.anim&&c.anim.length?`<div class="anw"><img class="anim" data-ai="${gi}" src="${c.anim[0]}" alt=""><i>▶ ${esc2(L2('무빙','Move'))}</i></div>`:c.img2?`<div class="tw"><div><img src="${c.img}" alt=""><i>TOP</i></div><div><img src="${c.img2}" alt=""><i class="e">END</i></div></div>`:`<img src="${c.img}" alt="">`;
    const bd=(c.bd||[]).map(b=>`<b class="bdx${b==='M'?' m':''}">${esc2(b)}</b>`).join('');
    const lb=c.lbU||fillLb(c.lb),mt=mvTag(c.move);
    const inp=f=>f==='dur'?`<span>${FL[f]}</span><label class="dur"><input type="number" min="0" step="0.5" inputmode="decimal" data-f="dur" value="${esc2(c.dur)}"><em>${T('secU')}</em></label>`:`<span>${FL[f]}</span><input data-f="${f}" value="${esc2(c[f])}"${f==='line'?` placeholder="${esc2(L2('시작 대사 ~ 끝 대사','first line ~ last line'))}"`:f==='block'?` placeholder="${esc2(T('sbBlock'))}"`:''}>`;
@@ -875,8 +901,9 @@ function boot(){
    if(!CUTS.length){grid.innerHTML=`<p class="empty">${esc2(T('sbEmpty'))}</p>`;return}
    grid.innerHTML=sc.map(n=>{const list=CUTS.filter(c=>c.scene===n),{map}=setups(list);return scHead(n)+list.map(c=>card(c,CUTS.indexOf(c),map.get(c))).join('')}).join('');
    grid.querySelectorAll('.cut').forEach(el=>{const c=CUTS[+el.dataset.i],l=CUTS.filter(x=>x.scene===c.scene),k=l.indexOf(c);el.querySelector('[data-a=up]').disabled=k===0;el.querySelector('[data-a=dn]').disabled=k===l.length-1})};
+  const animF=mv=>{const n=14,cw=320,ch=Math.round(cw*H/W),cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const x=cv.getContext('2d'),out=[];for(let i=0;i<n;i++){const t=mv==='orbit'?i/n:i/(n-1),cc=solve(sel,W/H,t);x.drawImage(window.__LAB?window.__LAB.one(cc,W,H):shoot(cc,W,H),0,0,cw,ch);out.push(cv.toDataURL('image/jpeg',.72))}drawMain(performance.now()/1000);return out};
   const add=()=>{const mv=opt('move',sel)[4],mov=mv&&mv!=='hand',t1=mv==='orbit'?.25:1;
-   const c={id:Date.now()+Math.random(),scene:CUR,name:'',lb:autoLbl(),lbU:'',flow:'',bd:[],block:'',line:'',dir:'',props:'',sound:'',dur:'',move:+sel.move||0,info:names(sel).ko,prompt:document.getElementById('prompt').textContent,img:mov?grabT(0):grab(),img2:mov?grabT(t1):null,cp:cpos(),st:snap(),ar};
+   const c={id:Date.now()+Math.random(),scene:CUR,name:'',lb:autoLbl(),lbU:'',flow:'',bd:[],block:'',line:'',dir:'',props:'',sound:'',dur:'',move:+sel.move||0,info:names(sel).ko,prompt:document.getElementById('prompt').textContent,img:mov?grabT(0):grab(),img2:mov?grabT(t1):null,anim:mov?animF(mv):null,cp:cpos(),st:snap(),ar};
    CUTS.push(c);scI(CUR);save();render();toast(T('sbAdded')+` (S#${c.scene} · C${code(c).c})`)};
   document.getElementById('sbAdd').onclick=add;q.onclick=add;
   scSel.onchange=()=>{CUR=+scSel.value;save()};
@@ -1013,7 +1040,205 @@ function boot(){
    return mkPDF(out)};
   pdfB.onclick=async()=>{if(!CUTS.length){toast(T('sbNone'));return}pdfB.disabled=true;try{const bl=await buildPDF();saveFile(safe(PJ.title||'storyboard')+'-'+new Date().toISOString().slice(0,10)+'.pdf',await toURL(bl));toast(T('sbSaved'))}catch(e){console.error(e);toast('PDF error')}pdfB.disabled=false};
   window.__sbPDF=buildPDF;
-  Promise.all([idb('readonly',st=>st.get('cuts')),idb('readonly',st=>st.get('meta'))]).then(([v,m])=>{CUTS=(Array.isArray(v)?v:[]).map(c=>({scene:1,block:'',line:'',props:'',sound:'',dur:'',flow:'',bd:[],lb:'',lbU:'',dir:c.memo||'',move:+(c.st&&c.st.sel.move)||0,...c,name:/^S#\d+$/.test(c.name||'')?'':(c.name||'')}));CUTS.forEach(c=>{if(!c.lb&&!c.lbU)c.lbU=c.info||''});if(m){CUR=m.cur||1;MAXS=m.max||1;PJ={...PJ,...(m.pj||{})};SC=m.sc||{}}render()}).catch(()=>render());render();
+  const loadProj=()=>Promise.all([idb('readonly',st=>st.get(KY('cuts'))),idb('readonly',st=>st.get(KY('meta')))]).then(([v,m])=>{CUR=1;MAXS=1;PJ={title:'',dir:'',nA:'',nB:''};SC={};CUTS=(Array.isArray(v)?v:[]).map(c=>({scene:1,block:'',line:'',props:'',sound:'',dur:'',flow:'',bd:[],lb:'',lbU:'',dir:c.memo||'',move:+(c.st&&c.st.sel.move)||0,...c,name:/^S#\d+$/.test(c.name||'')?'':(c.name||'')}));CUTS.forEach(c=>{if(!c.lb&&!c.lbU)c.lbU=c.info||''});if(m){CUR=m.cur||1;MAXS=m.max||1;PJ={...PJ,...(m.pj||{})};SC=m.sc||{}}render();fillProj()}).catch(()=>render());
+  // 프로젝트 폴더
+  const pjb=document.createElement('div');pjb.className='sbprj';pjb.innerHTML=`<label><span>${L2('프로젝트','Project')}</span><select id="sbProj"></select></label><button type="button" data-pj-a="new">＋ ${L2('새 프로젝트','New project')}</button><button type="button" data-pj-a="ren">${L2('이름 바꾸기','Rename')}</button><button type="button" data-pj-a="del">${L2('삭제','Delete')}</button>`;sb.insertBefore(pjb,pj);
+  const prSel=pjb.querySelector('#sbProj');
+  const fillProj=()=>{if(!PRJS.find(p=>p.id===PRJ))PRJ='default';prSel.innerHTML=PRJS.map(p=>`<option value="${esc2(p.id)}">${esc2(p.name)}</option>`).join('');prSel.value=PRJ;pjb.querySelector('[data-pj-a=del]').disabled=PRJ==='default'};
+  const switchProj=id=>{PRJ=id;try{localStorage.setItem('ca-sb-proj',id)}catch(e){}CUTS=[];return loadProj()};
+  prSel.onchange=()=>save().then(()=>switchProj(prSel.value));
+  pjb.addEventListener('click',async e=>{const a=e.target.dataset.pjA;if(!a)return;
+   if(a==='new'){const n=prompt(L2('새 프로젝트 이름','Project name'),L2('새 프로젝트','New project'));if(!n)return;await save();const id='p'+Date.now().toString(36);PRJS.push({id,name:n.trim().slice(0,40)});await switchProj(id);save();toast(L2('새 프로젝트를 만들었어요','Project created'))}
+   if(a==='ren'){const p=PRJS.find(p=>p.id===PRJ);const n=prompt(L2('프로젝트 이름','Project name'),p.name);if(!n)return;p.name=n.trim().slice(0,40);save();fillProj()}
+   if(a==='del'&&PRJ!=='default'){const p=PRJS.find(p=>p.id===PRJ);if(!confirm(L2(`'${p.name}' 프로젝트를 지울까요? 컷이 모두 사라져요.`,'Delete this project and all its cuts?')))return;const old=PRJ;PRJS=PRJS.filter(x=>x.id!==old);await idb('readwrite',st=>{st.delete('cuts:'+old);st.delete('meta:'+old);return st.put(PRJS,'projects')});switchProj('default')}});
+  // 움직이는 컷 재생
+  let af=0;setInterval(()=>{af++;grid.querySelectorAll('img.anim').forEach(im=>{const c=CUTS[+im.dataset.ai];if(!c||!c.anim)return;const n=c.anim.length,k=af%(n+6);im.src=c.anim[Math.min(n-1,k)]})},110);
+  idb('readonly',st=>st.get('projects')).then(v=>{if(Array.isArray(v)&&v.length)PRJS=v}).catch(()=>{}).then(loadProj);render();
+ }
+
+ // ===== 실험실 (관리자 플래그: mcam 멀티캠 · expo 노출 · light 조명 · look 룩 · set 장소·소품) =====
+ {
+  const ON={};['mcam','expo','light','look','set'].forEach(k=>ON[k]=window.FEAT(k));
+  if(Object.values(ON).some(Boolean)){
+  const lsg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const ST=Object.assign({ap:3,sh:1,iso:2,nd:0,hud:true,lp:'nat',lAz:35,lEl:35,lI:1,lK:5600,look:'std',colA:'#e8c33a',colB:'#4a7bd1',place:'base'},lsg('ca-lab',{}));
+  let PROPS=lsg('ca-props',[]),SELP=-1;
+  const save=()=>{lss('ca-lab',ST);lss('ca-props',PROPS)};
+  const AP=[1.4,2,2.8,4,5.6,8,11,16],SH=[25,50,100,200,500,1000],ISO=[100,200,400,800,1600,3200,6400],ND=[['없음',0],['ND4',2],['ND8',3],['ND16',4],['ND32',5],['ND64',6]];
+  // 장소: [이름, 기준 조도(lux), 프롬프트]
+  const PL={base:['기본',500,''],studio:['스튜디오',650,'in a clean white photo studio'],stage:['무대',350,'on a concert stage with colored spotlights and audience silhouettes in the foreground'],cafe:['카페',250,'inside a cozy cafe with bookshelves and plants'],street:['거리 (낮)',20000,'on a sunny city street lined with buildings']};
+  // 조명: [이름, 키 세기, 방향°, 높이°, 색온도, 환경광, 보조광, 림, 프롬프트]
+  const LP={nat:['자연광',2.6,35,35,5600,1.6,.8,0,'soft natural daylight'],three:['스튜디오 3점',3,45,35,5600,.5,1,2.2,'three-point studio lighting with a rim light'],win:['창가',2.8,95,20,5600,.7,.25,0,'soft window light from the side'],top:['탑라이트',3.2,0,85,5600,.35,.1,0,'hard overhead top light casting shadows on the face'],tung:['텅스텐',2.4,30,30,3200,.6,.4,0,'warm tungsten practical lighting'],sun:['노을',2.2,-150,10,3000,.8,.35,1.5,'golden hour sunset backlight'],night:['밤',1,40,40,4100,.25,.15,1,'dim night lighting with cool ambient light']};
+  const LOOKS={std:['기본',''],log:['Log',"contrast(.62) saturate(.55) brightness(1.12)"],film:['필름룩',"contrast(1.12) saturate(1.18) sepia(.14)"],guide:['AI 가이드','']};
+  const PN={chair:'의자',table:'테이블',sofa:'소파',box:'박스',wall:'벽',pillar:'기둥',mic:'마이크'};
+
+  // ---------- 조명 ----------
+  const hemi=S.children.find(o=>o.isHemisphereLight),D0={hemi:hemi.intensity,key:key.intensity,fill:fill.intensity,kp:key.position.clone()};
+  const rim=new THREE.DirectionalLight(0xffffff,0);S.add(rim,key.target,rim.target);
+  const kRGB=K=>{const t=K/100;let r,g,b;if(t<=66){r=255;g=99.47*Math.log(t)-161.12;b=t<=19?0:138.52*Math.log(t-10)-305.04}else{r=329.7*Math.pow(t-60,-.1332);g=288.12*Math.pow(t-60,-.0755);b=255}const c=v=>Math.max(0,Math.min(255,v))/255;return[c(r),c(g),c(b)]};
+  const W56=kRGB(5600),kCol=K=>{const c=kRGB(K).map((v,i)=>v/W56[i]),m=Math.max(...c);return new THREE.Color(c[0]/m,c[1]/m,c[2]/m)};
+  const keyDir=()=>{const a=ST.lAz*D,e=ST.lEl*D;return V(Math.cos(e)*Math.sin(a),Math.sin(e),Math.cos(e)*Math.cos(a))};
+  const applyLight=()=>{const g=gcen(),tg=V(g.x,1.2*HSv,g.z);
+   if(!ON.light){hemi.intensity=D0.hemi;key.intensity=D0.key;fill.intensity=D0.fill;key.position.copy(D0.kp);key.target.position.set(0,0,0);key.color.set(0xffffff);rim.intensity=0;return}
+   const p=LP[ST.lp]||LP.nat,d=keyDir();key.position.copy(tg).addScaledVector(d,6);key.target.position.copy(tg);key.intensity=p[1]*ST.lI;key.color.copy(kCol(ST.lK));
+   hemi.intensity=p[5];fill.intensity=p[6];rim.intensity=p[7]*ST.lI;rim.color.copy(kCol(ST.lK));rim.position.copy(tg).add(V(-d.x*5,3.5,-d.z*5));rim.target.position.copy(tg)};
+  const emis=()=>CASTG.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissiveMap){const m=o.material;if(m.userData.ei0===undefined){m.userData.ei0=m.emissiveIntensity;m.userData.c0=m.color.r}const w=ON.light?m.userData.ei0*.3:m.userData.ei0;if(m.emissiveIntensity!==w){m.emissiveIntensity=w;m.color.setScalar(ON.light?Math.min(1,m.userData.c0*1.35):m.userData.c0)}}});
+  const NAT=2.46;
+  const faceLux=()=>{const base=(PL[ST.place]||PL.base)[1];if(!ON.light)return base;const a=ACT[0],n=V(Math.sin(a.r),0,Math.cos(a.r)),p=LP[ST.lp]||LP.nat,d=keyDir(),lam=Math.max(0,n.dot(d));return base*Math.max(.02,(p[1]*ST.lI*lam+p[6]*.3+p[5]*.3)/NAT)};
+  const EV=()=>{const lux=faceLux(),se=Math.log2(lux/2.5),N=AP[ST.ap],ce=Math.log2(N*N*SH[ST.sh])-Math.log2(ISO[ST.iso]/100)+ND[ST.nd][1];return{lux,off:ON.expo?se-ce:0}};
+  const autoExpo=()=>{const lux=faceLux(),se=Math.log2(lux/2.5),N=AP[ST.ap];let best=null;ISO.forEach((iso,i)=>ND.forEach((nd,j)=>{const off=se-(Math.log2(N*N*SH[ST.sh])-Math.log2(iso/100)+nd[1]),sc=Math.abs(off)+i*.06+j*.02;if(!best||sc<best.sc)best={sc,i,j}}));ST.iso=best.i;ST.nd=best.j;save();sync();req()};
+
+  // ---------- 장소 ----------
+  const gnd=S.children.find(o=>o.isMesh&&o.geometry.type==='PlaneGeometry'),ENV0=S.children.filter(o=>o.isMesh&&o!==gnd),SETG=new THREE.Group(),PG=new THREE.Group();S.add(SETG,PG);
+  const bsc=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:c},o));
+  const put3=(geo,mat,p,o={})=>add(geo,mat,p,Object.assign({to:SETG},o));
+  const PLV={base:[0xdcdde2,16,55,0xc9cad1,1],studio:[0xf3f3f5,22,70,0xeeeef0,0],stage:[0x0b0b10,14,40,0x1c1c24,0],cafe:[0xe9e1d4,14,45,0xb08f6a,0],street:[0xbcd3e8,40,150,0x8d9096,0]};
+  const buildSet=()=>{SETG.clear();const pl=ON.set?ST.place:'base',v=PLV[pl]||PLV.base;ENV0.forEach(o=>o.visible=pl==='base');grid.visible=!!v[4];S.background.set(v[0]);S.fog.color.set(v[0]);S.fog.near=v[1];S.fog.far=v[2];gnd.material.color.set(v[3]);
+   const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d),cyl=(r,h,s=20)=>new THREE.CylinderGeometry(r,r,h,s);
+   if(pl==='studio'){put3(new THREE.PlaneGeometry(40,14),M(0xf6f6f8),[0,7,-6],{cs:false});for(const s of[-1,1]){put3(cyl(.025,1.9),M(0x2a2a2e),[s*2.4,.95,-1.4]);put3(box(.9,.9,.35),bsc(0xffffff),[s*2.4,2.1,-1.4],{r:[0,-s*.6,0],cs:false})}}
+   if(pl==='stage'){put3(box(16,7,.3),M(0x14141b),[0,3.5,-4.5]);for(let i=0;i<5;i++)for(let j=0;j<4;j++)put3(new THREE.SphereGeometry(.05,8,6),bsc(0xffffff),[-4+i*2,1.6+j*1.1,-4.3],{cs:false});
+    [[-3.4,0x9b5cff,.35],[0,0xffffff,0],[3.4,0xd7e05a,-.35]].forEach(([x,c,rz])=>put3(new THREE.ConeGeometry(1.7,6.5,32,1,true),bsc(c,{transparent:true,opacity:.16,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}),[x*.6,3.25,-.4],{r:[0,0,rz],cs:false}));
+    for(const z of[3.3,4.4])for(let x=-3.2;x<=3.3;x+=.95){const jx=x+(z>4?.45:0);put3(new THREE.SphereGeometry(.15,16,12),M(0x0c0c0f),[jx,1.33+(Math.sin(x*7)*.05),z]);put3(new THREE.CapsuleGeometry(.2,.25,6,12),M(0x0c0c0f),[jx,1,z],{s:[1.2,1,.7]})}}
+   if(pl==='cafe'){put3(box(12,3.4,.2),M(0xefe6d8),[0,1.7,-2.3]);put3(box(.2,3.4,8),M(0xe8ddcc),[-4.2,1.7,1.4]);put3(box(1.7,1.4,.04),bsc(0xfdfcf7),[-1.9,1.75,-2.18],{cs:false});for(let i=0;i<9;i++)put3(box(1.7,.04,.03),M(0xd9d2c4),[-1.9,1.1+i*.16,-2.14],{cs:false});
+    put3(box(1.5,2.1,.38),M(0x6b4a33),[2.4,1.05,-2.05]);const bc=[0xc0392b,0x2e86de,0xf1c40f,0x27ae60,0x8e44ad,0xe67e22];for(let r=0;r<3;r++)for(let i=0;i<7;i++)put3(box(.12,.3+((i*7+r)%3)*.04,.22),M(bc[(i+r)%6]),[1.85+i*.17,.55+r*.6,-1.92]);
+    const tb=[1.3,-.7];put3(cyl(.38,.04,28),M(0xf4efe6),[tb[0],.74,tb[1]]);put3(cyl(.04,.72),M(0x2b2b2b),[tb[0],.37,tb[1]]);for(const s of[-1,1]){const cx=tb[0]+s*.62;put3(box(.42,.05,.42),M(0x8a6a4c),[cx,.46,tb[1]]);put3(box(.42,.45,.05),M(0x8a6a4c),[cx+s*.19,.7,tb[1]],{r:[0,Math.PI/2,0]});for(const a of[-1,1])for(const b of[-1,1])put3(cyl(.018,.45,8),M(0x2b2b2b),[cx+a*.17,.22,tb[1]+b*.17])}
+    put3(cyl(.2,.4),M(0xb5651d),[-1.7,.2,-1.7]);put3(new THREE.SphereGeometry(.42,16,12),M(0x4f8a4b),[-1.7,.75,-1.7]);put3(cyl(.12,.18),M(0x2b2b2b),[tb[0],2.5,tb[1]]);put3(cyl(.006,.7,6),M(0x2b2b2b),[tb[0],2.95,tb[1]])}
+   if(pl==='street'){put3(box(7,.02,200),M(0x55585e),[4.2,.01,-40],{cs:false});for(let z=-60;z<20;z+=4)put3(box(.15,.025,1.6),bsc(0xf2f2f2),[4.2,.03,z],{cs:false});
+    const bcol=[0xd8cfc2,0xbfb6a8,0xa9b4c2,0xc9b79c,0xe3ddd2];for(let i=0;i<12;i++){const h=6+((i*37)%5)*3,z=-46+i*6;put3(box(4,h,5.6),M(bcol[i%5]),[-6,h/2,z]);for(let f=1;f<h/1.6;f++)put3(box(.02,.9,4.6),bsc(0x8fa6bd),[-3.99,f*1.6,z],{cs:false});const h2=8+((i*53)%6)*3;put3(box(5,h2,5.6),M(bcol[(i+2)%5]),[12.5,h2/2,z])}
+    for(let z=-30;z<12;z+=6){put3(cyl(.09,2),M(0x6b4a33),[1.4,1,z]);put3(new THREE.SphereGeometry(.8,14,10),M(0x5f8f4e),[1.4,2.5,z]);put3(cyl(.04,4,8),M(0x3a3d42),[1.4,2,z+3]);put3(box(.5,.12,.22),bsc(0xfff6d8),[1.6,4,z+3],{cs:false})}
+    put3(box(2.5,3.6,9),M(0xd23b2f),[5.4,1.9,-12])}
+   // 소품
+   PG.clear();PROPS.forEach(p=>PG.add(mkProp(p)));
+   S.add(SETG,PG);req()};
+  const mkProp=p=>{const g=new THREE.Group(),A=(geo,c,pos,o={})=>add(geo,M(c),pos,Object.assign({to:g},o)),box=(w,h,d)=>new THREE.BoxGeometry(w,h,d),cyl=(r,h,s=16)=>new THREE.CylinderGeometry(r,r,h,s);
+   if(p.t==='chair'){A(box(.45,.05,.45),0x8a6a4c,[0,.46,0]);A(box(.45,.5,.05),0x8a6a4c,[0,.72,-.2]);for(const a of[-1,1])for(const b of[-1,1])A(cyl(.018,.45,8),0x2b2b2b,[a*.19,.22,b*.19])}
+   if(p.t==='table'){A(cyl(.42,.04,28),0xf4efe6,[0,.74,0]);A(cyl(.04,.72),0x2b2b2b,[0,.37,0]);A(cyl(.24,.03),0x2b2b2b,[0,.015,0])}
+   if(p.t==='sofa'){A(box(1.8,.42,.8),0x5b6b84,[0,.21,0]);A(box(1.8,.5,.18),0x5b6b84,[0,.6,-.31]);for(const s of[-1,1])A(box(.18,.32,.8),0x55647b,[s*.81,.55,0])}
+   if(p.t==='box')A(box(.5,.5,.5),0x8ea3b9,[0,.25,0]);
+   if(p.t==='wall')A(box(3,2.6,.12),0xe9e6df,[0,1.3,0]);
+   if(p.t==='pillar')A(cyl(.25,3,24),0xcdb894,[0,1.5,0]);
+   if(p.t==='mic'){A(cyl(.012,1.45,8),0x222,[0,.72,0]);A(cyl(.15,.02,20),0x222,[0,.01,0]);A(new THREE.SphereGeometry(.035,12,8),0x444,[0,1.47,0])}
+   g.position.set(p.x,0,p.z);g.rotation.y=(p.r||0)*D;return g};
+  const addProp=t=>{const g=gcen(),n=PROPS.length;PROPS.push({t,x:g.x+(n%2?-.9:.9),z:g.z-.6-Math.floor(n/2)*.5,r:0});SELP=PROPS.length-1;save();buildSet();sync()};
+
+  // ---------- AI 가이드 (회색 블록아웃) ----------
+  let guided=false;
+  const guide=()=>{const on=ON.look&&ST.look==='guide';if(!on&&!guided)return;guided=on;
+   S.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;let inCast=false,ai=-1;for(let q=o;q;q=q.parent){if(q.parent===CASTG){inCast=true;ai=CASTG.children.indexOf(q);break}}
+    if(on){if(!o.userData.om)o.userData.om=o.material;if(o.userData.om.transparent){o.visible=false;o.userData.gh=1;return}
+     if(inCast){const c=ai===1?ST.colB:ST.colA;if(!o.userData.gc||o.userData.gcv!==c){o.userData.gc=new THREE.MeshLambertMaterial({color:c});o.userData.gcv=c}o.material=o.userData.gc}
+     else{if(!o.userData.gg){const c=o.userData.om.color||new THREE.Color(.7,.7,.7),l=.35+.5*(.3*c.r+.59*c.g+.11*c.b);o.userData.gg=new THREE.MeshLambertMaterial({color:new THREE.Color(l,l,l)})}o.material=o.userData.gg}}
+    else if(o.userData.om){o.material=o.userData.om;delete o.userData.om;if(o.userData.gh){o.visible=true;delete o.userData.gh}}})};
+
+  // ---------- 렌더 (노출·심도·노이즈·룩) ----------
+  const cvs={},getCv=(k,w,h)=>{let c=cvs[k];if(!c)c=cvs[k]=document.createElement('canvas');if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c};
+  const noiseT=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),d=x.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c})();
+  const coc=(c,w)=>{const N=AP[ST.ap],f=sel.fl||opt('lens',sel)[4],g=gcen(),s=Math.max(.3,Math.hypot(c.pos.x-g.x,c.pos.y-1.5*HSv,c.pos.z-g.z))*1000;return Math.min(16,f*f/(N*Math.max(1,s-f))/36*w*.55)};
+  const sizeR=(w,h)=>{if(R.domElement.width!==w||R.domElement.height!==h)R.setSize(w,h,false)};
+  const personOnly=(c,w,h)=>{const hid=[];S.children.forEach(o=>{if(o!==CASTG&&!o.isLight&&o.visible&&!(o.isObject3D&&o.type==='Object3D')){o.visible=false;hid.push(o)}});const bg=S.background,fg=S.fog;S.background=null;S.fog=null;R.setClearColor(0,0);shoot(c,w,h);S.background=bg;S.fog=fg;hid.forEach(o=>o.visible=true)};
+  const prep=()=>{applyLight();emis();guide()};
+  const single=(c,w,h,k)=>{sizeR(w,h);const o=getCv(k,w,h),x=o.getContext('2d'),off=EV().off,fl=((ON.look?LOOKS[ST.look][1]:'')+(off?` brightness(${Math.pow(2,Math.max(-4,Math.min(3,off))).toFixed(3)})`:'')).trim();
+   const b=ON.expo?coc(c,w):0,src=shoot(c,w,h);
+   if(b>.8){x.filter=(fl+` blur(${b.toFixed(1)}px)`).trim();const m=b*2;x.drawImage(src,-m,-m,w+2*m,h+2*m);personOnly(c,w,h);x.filter=fl||'none';x.drawImage(R.domElement,0,0)}
+   else{x.filter=fl||'none';x.drawImage(src,0,0)}
+   x.filter='none';
+   if(ON.expo){const a=Math.max(0,Math.log2(ISO[ST.iso]/800))*.08+(off<-1?(-off-1)*.05:0);if(a>0){x.save();x.globalAlpha=Math.min(.4,a);x.globalCompositeOperation='overlay';x.translate(-Math.random()*256,-Math.random()*256);x.fillStyle=x.createPattern(noiseT,'repeat');x.fillRect(0,0,w+256,h+256);x.restore()}}
+   return o};
+  // ---------- 멀티캠 ----------
+  const KS=['size','angle','dir','move','lens','fl'];
+  const cap=()=>({sel:Object.fromEntries(KS.map(k=>[k,sel[k]])),free,F:{...F},AIMP:AIMP?AIMP.clone():null,LOOK:{...LOOK},TILT});
+  const put=s=>{KS.forEach(k=>{if(s.sel[k]===undefined)delete sel[k];else sel[k]=s.sel[k]});free=s.free;Object.assign(F,s.F);AIMP=s.AIMP?s.AIMP.clone():null;LOOK.yaw=s.LOOK.yaw;LOOK.pitch=s.LOOK.pitch;TILT=s.TILT};
+  const withCam=(s,fn)=>{const b=cap();put(s);try{return fn()}finally{put(b)}};
+  let SL=[cap()],CUR=0,MV=false;
+  const go=i=>{if(i===CUR||!SL[i])return;SL[CUR]=cap();CUR=i;put(SL[i]);setT(TILT);sync();req()};
+  const addCam=()=>{if(SL.length>=4){toast('카메라는 최대 4대까지예요');return}SL[CUR]=cap();const s=cap();if(!s.free){const B=base(sel,W/H,false);s.F={az:Math.atan2(B.pos.x,B.pos.z)/D,dist:Math.max(.15,Math.hypot(B.pos.x,B.pos.z)),h:B.pos.y,ty:B.T.y,roll:B.roll};s.free=true}s.F.az+=[50,-50,100,-100][SL.length-1]||40;s.AIMP=null;s.LOOK={yaw:0,pitch:0};SL.push(s);go(SL.length-1);toast(`CAM${SL.length} 추가 — 탑뷰에서 위치를 잡아보세요`)};
+  const delCam=i=>{if(SL.length<2)return;SL[CUR]=cap();SL.splice(i,1);const n=Math.min(CUR>=i&&CUR>0?CUR-1:CUR,SL.length-1);CUR=n;put(SL[n]);setT(TILT);if(SL.length<2)MV=false;sync();req()};
+  const mvOn=()=>ON.mcam&&MV&&SL.length>1;
+  // ---------- HUD ----------
+  const view=document.querySelector('.view'),hud=document.createElement('div');hud.className='lhud';view.append(hud);
+  const tabs=document.createElement('div');tabs.className='ltabs';if(ON.mcam)view.append(tabs);
+  const hc=document.createElement('canvas');hc.width=96;hc.height=54;let lastSt=0,STS=null;
+  const stats=o=>{const x=hc.getContext('2d',{willReadFrequently:true});x.drawImage(o,0,0,96,54);const d=x.getImageData(0,0,96,54).data,hist=new Array(48).fill(0),n=d.length/4;let sum=0,cl=0,cr=0;for(let i=0;i<d.length;i+=4){const l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];sum+=l;hist[Math.min(47,Math.floor(l/256*48))]++;if(Math.max(d[i],d[i+1],d[i+2])>=250)cl++;if(l<=8)cr++}return{avg:sum/n/255,clip:cl/n,crush:cr/n,hist}};
+  const advice=()=>{const e=EV(),s=STS||{clip:0,crush:0},iso=ISO[ST.iso];
+   if(ON.expo&&e.off>1.3)return['너무 밝아요 — ND를 올리거나 조리개를 조여보세요','warn'];
+   if(ON.expo&&e.off<-1.3)return['어두워요 — ISO를 올리거나 조리개를 열어보세요','warn'];
+   if(ON.light){const d=keyDir(),a=ACT[0],n=V(Math.sin(a.r),0,Math.cos(a.r)),h=V(d.x,0,d.z).normalize(),dt=n.dot(h);
+    if(ST.lEl>70)return['탑라이트 그늘 — 얼굴 쪽에 소프트 키를 하나 더해보세요','warn'];
+    if(dt<-.35)return['역광이에요 — 얼굴 앞에 반사판이나 보조광을 두면 좋아요','info'];
+    if(Math.abs(dt)<.35)return['옆에서 오는 빛 — 얼굴 반쪽에 그늘이 생겨 드라마틱해요','info']}
+   if(ON.expo&&iso>=3200)return['ISO가 높아서 노이즈가 보여요','info'];
+   if(s.clip>.03)return['하이라이트가 날아가요','warn'];if(s.crush>.12)return['어두운 부분이 뭉개져요','info'];
+   return['노출 적정','ok']};
+  const drawHud=o=>{const show=ST.hud&&(ON.expo||ON.light);hud.hidden=!show;if(!show)return;const t=performance.now();if(t-lastSt>180){lastSt=t;STS=stats(o)}
+   const e=EV(),N=AP[ST.ap],K=ON.light?ST.lK:5600,a=advice(),mx=Math.max(1,...STS.hist);
+   hud.innerHTML=`<div class="lh1">${ON.expo?`1/${SH[ST.sh]} · f/${N} · ISO ${ISO[ST.iso]} · ${ND[ST.nd][0]==='없음'?'ND 없음':ND[ST.nd][0]} · `:''}${K.toLocaleString()}K${ON.expo?` · <b class="${Math.abs(e.off)>1?'bad':''}">${e.off>=0?'+':''}${e.off.toFixed(1)}EV</b>`:''}</div><div class="lh2"><svg viewBox="0 0 48 20" preserveAspectRatio="none">${STS.hist.map((v,i)=>`<rect x="${i}" y="${(20-v/mx*20).toFixed(2)}" width="1" height="${(v/mx*20).toFixed(2)}"/>`).join('')}</svg><dl><dt>평균</dt><dd>${Math.round(STS.avg*100)}%</dd><dt>날아감</dt><dd>${(STS.clip*100).toFixed(1)}%</dd><dt>뭉개짐</dt><dd>${(STS.crush*100).toFixed(1)}%</dd><dt>얼굴</dt><dd>${Math.round(e.lux).toLocaleString()} lux</dd></dl></div><div class="lh3 ${a[1]}">${a[0]}</div>`};
+  // ---------- 공개 API ----------
+  const frame=(c,w,h,s)=>{prep();let o;
+   if(mvOn()){o=getCv('mv',w,h);const x=o.getContext('2d');x.fillStyle='#0d0e11';x.fillRect(0,0,w,h);const tw=Math.round(w/2),th=Math.round(h/2);SL[CUR]=cap();
+    SL.forEach((sl,i)=>{const im=withCam(sl,()=>{const mv=opt('move',sel)[4],cc=solve(sel,tw/th,mv?tOf(mv,s||0):0);return single(cc,tw,th,'t'+i)});const px=(i%2)*tw,py=Math.floor(i/2)*th;x.drawImage(im,px,py);const fs=Math.round(th*.075);x.font=`800 ${fs}px ${FONT}`;const lb='CAM'+(i+1),lw=x.measureText(lb).width+fs*.8;x.fillStyle=i===CUR?'#f2a93b':'rgba(0,0,0,.6)';x.fillRect(px,py+th-fs*1.5,lw,fs*1.5);x.fillStyle=i===CUR?'#141518':'#fff';x.textBaseline='middle';x.fillText(lb,px+fs*.4,py+th-fs*.72);if(i===CUR){x.strokeStyle='#f2a93b';x.lineWidth=Math.max(3,w/320);x.strokeRect(px+1.5,py+1.5,tw-3,th-3)}});
+    sizeR(W,H)}
+   else{o=single(c,w,h,'m');if(w!==W||h!==H)sizeR(W,H)}
+   drawHud(o);return o};
+  const one=(c,w,h)=>{prep();const o=single(c,w,h,'one');if(w!==W||h!==H)sizeR(W,H);return o};
+  const prEx=()=>{const out=[];
+   if(ON.set&&PL[ST.place][2])out.push(PL[ST.place][2]);
+   if(ON.light){const p=LP[ST.lp]||LP.nat;out.push(p[8]);const c=solve(sel,W/H,0),g=gcen(),fw=V(g.x-c.pos.x,0,g.z-c.pos.z).normalize(),rt=V(-fw.z,0,fw.x),d=keyDir(),h=V(d.x,0,d.z).normalize();if(ST.lEl<70){const fr=h.dot(fw),sd=h.dot(rt);out.push(fr>.5?'key light from behind the subject':Math.abs(sd)>.35?`key light from frame ${sd>0?'left':'right'}`:'key light from the front')}if(ST.lK<=3600)out.push('warm color temperature');else if(ST.lK>=6800)out.push('cool bluish color temperature')}
+   if(ON.expo){const N=AP[ST.ap],e=EV();out.push(`shot at f/${N}`+(N<=2.8?', shallow depth of field with a softly blurred background':N>=8?', deep focus':''));if(ISO[ST.iso]>=3200)out.push('visible film grain');if(e.off>1)out.push('bright overexposed look');else if(e.off<-1)out.push('underexposed, moody low-key look')}
+   if(ON.look&&ST.look==='log')out.push('flat log color profile, low contrast');if(ON.look&&ST.look==='film')out.push('cinematic film color grading');
+   return out.join(', ')};
+  const drag=(h,p)=>{const dx=p.x-TC.x,dy=p.y-TC.y,r=Math.hypot(dx,dy)||1e-6,d=dOf(r),wx=dx/r*d,wz=dy/r*d;
+   if(h==='L'){const g=gcen();ST.lAz=Math.round(Math.atan2(wx-g.x,wz-g.z)/D);save();sync()}
+   else{const i=+h.slice(1),pr=PROPS[i];if(!pr)return;if(SELP!==i){SELP=i;sync()}pr.x=wx;pr.z=wz;const m=PG.children[i];if(m)m.position.set(wx,0,wz);clearTimeout(drag.t);drag.t=setTimeout(save,300)}};
+  const topEx=()=>{let s='';
+   if(ON.mcam&&SL.length>1){SL[CUR]=cap();SL.forEach((sl,i)=>{const c=withCam(sl,()=>solve(sel,W/H,0)),[x,y]=tP(c.pos);if(i===CUR){s+=`<text class="ocl cur" x="${(x+14).toFixed(1)}" y="${(y+22).toFixed(1)}">CAM${i+1}</text>`;return}const a=Math.atan2(c.tgt.z-c.pos.z,c.tgt.x-c.pos.x)/D;s+=`<g class="ocam" data-cam="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><circle r="18" fill="transparent"/><rect x="-10" y="-7" width="15" height="14" rx="3"/><path d="M5 -4L12 -8V8L5 4z"/></g><text class="ocl" x="${(x+12).toFixed(1)}" y="${(y-12).toFixed(1)}">CAM${i+1}</text>`})}
+   if(ON.set)PROPS.forEach((p,i)=>{const [x,y]=tP(V(p.x,0,p.z));s+=`<g class="prop h${i===SELP?' on':''}" data-h="o${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-(p.r||0)).toFixed(0)})"><circle r="14" fill="transparent"/><rect x="-9" y="-6" width="18" height="12" rx="2"/></g><text class="ocl" text-anchor="middle" x="${x.toFixed(1)}" y="${(y+20).toFixed(1)}">${PN[p.t]}</text>`});
+   if(ON.light){const g=gcen(),d=keyDir(),h=Math.hypot(d.x,d.z)||1,[gx,gy]=tP(V(g.x,0,g.z)),[x,y]=tP(V(g.x+d.x/h*3.2,0,g.z+d.z/h*3.2));s+=`<line class="lray" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${gy.toFixed(1)}"/><g class="lt h" data-h="L" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="18" fill="transparent"/><circle r="7"/><path d="M0 -13V-10M0 10V13M-13 0H-10M10 0H13M-9 -9L-7 -7M7 7L9 9M-9 9L-7 7M7 -7L9 -9"/></g><text class="ocl" text-anchor="middle" x="${x.toFixed(1)}" y="${(y+26).toFixed(1)}">키라이트</text>`}
+   return s};
+  const sideEx=()=>{let s='';
+   if(ON.mcam&&SL.length>1){SL[CUR]=cap();SL.forEach((sl,i)=>{if(i===CUR)return;const c=withCam(sl,()=>solve(sel,W/H,0)),[x,y]=sP(c.pos);s+=`<g class="ocam" data-cam="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="16" fill="transparent"/><rect x="-8" y="-6" width="14" height="12" rx="3"/></g><text class="ocl" x="${(x+10).toFixed(1)}" y="${(y-10).toFixed(1)}">CAM${i+1}</text>`})}
+   if(ON.light){const d=keyDir(),[x,y]=sP(V(Math.cos(ST.lEl*D)*3.2,1.2*HSv+Math.sin(ST.lEl*D)*3.2,0));s+=`<g class="lt" transform="translate(${Math.min(392,x).toFixed(1)} ${Math.max(14,y).toFixed(1)})"><circle r="6"/></g>`}
+   return s};
+  window.__LAB={frame,one,prEx,drag,topEx,sideEx,mv:mvOn,_dbg:()=>({SL,CUR,free,F:{...F}})};
+
+  // ---------- 오른쪽 패널 UI ----------
+  const side=document.querySelector('.side'),box=document.createElement('div');box.className='lab';side.append(box);
+  const opn=lsg('ca-lab-open',{});
+  const sec=(k,t,sub,body)=>`<details class="lbx" data-k="${k}"${opn[k]===false?'':' open'}><summary><b>${t}</b><small>${sub}</small><em>실험</em></summary><div class="lbb">${body}</div></details>`;
+  const chips=(g,obj)=>`<div class="lchips" data-g="${g}">${Object.entries(obj).map(([k,v])=>`<button type="button" data-v="${k}">${v[0]}</button>`).join('')}</div>`;
+  const stp=(k,l)=>`<div class="lstp"><span>${l}</span><div><button type="button" data-st="${k}" data-d="-1" aria-label="${l} 내리기">−</button><b data-sv="${k}"></b><button type="button" data-st="${k}" data-d="1" aria-label="${l} 올리기">+</button></div></div>`;
+  const sld=(k,l,a,b,st,u)=>`<label class="lsld"><span>${l}</span><input type="range" min="${a}" max="${b}" step="${st}" data-sl="${k}"><b data-sv="${k}"></b></label>`;
+  let html='';
+  if(ON.mcam)html+=sec('mcam','멀티캠','카메라 여러 대를 놓고 비교',`<div class="lchips" id="mcTabs"></div><div class="lrow"><button type="button" class="lbtn" id="mcAdd">＋ 카메라 추가</button><label class="lchk"><input type="checkbox" id="mcMv"> 멀티뷰</label></div><p class="lhint">카메라마다 샷·앵글·렌즈·무빙을 따로 정해요. 탑뷰의 회색 카메라를 눌러도 바뀌어요.</p>`);
+  if(ON.expo)html+=sec('expo','노출','조리개·셔터·ISO·ND',`<div class="lstps">${stp('ap','조리개')}${stp('sh','셔터')}${stp('iso','ISO')}${stp('nd','ND 필터')}</div><div class="lrow"><button type="button" class="lbtn" id="lAuto">자동 노출 맞추기</button><label class="lchk"><input type="checkbox" id="lHud"> 화면에 노출 정보</label></div><p class="lhint">조리개 숫자가 작을수록 배경이 흐려지고, ISO가 높을수록 노이즈가 생겨요.</p>`);
+  if(ON.light)html+=sec('light','조명','빛 방향·높이·색온도',chips('lp',LP)+sld('lAz','방향',-180,180,5)+sld('lEl','높이',0,90,5)+sld('lI','세기',0,2,.05)+sld('lK','색온도',2700,8000,100)+`<p class="lhint">탑뷰의 ☀ 키라이트를 끌어서 방향을 바꿀 수 있어요.</p><p class="ladv" id="lAdv"></p>`);
+  if(ON.look)html+=sec('look','룩','Log · 필름룩 · AI 가이드',chips('look',LOOKS)+`<div class="lguide" id="lGuide"><label><input type="color" id="colA"> 인물 A 색</label><label><input type="color" id="colB"> 인물 B 색</label><p class="lhint">회색 블록아웃 화면이에요. 무빙 녹화로 영상을 뽑아 Seedance·Kling에 구도 가이드로 넣고, 인물 사진을 레퍼런스로 같이 넣으세요.</p></div>`);
+  if(ON.set)html+=sec('set','장소 · 소품','배경 세트와 소품 배치',chips('place',PL)+`<div class="lprops">${Object.entries(PN).map(([k,v])=>`<button type="button" data-add="${k}">＋ ${v}</button>`).join('')}</div><div class="lpsel" id="pSel"><span></span><button type="button" data-pa="rot">↻ 회전</button><button type="button" data-pa="del">삭제</button></div><p class="lhint">소품은 탑뷰에서 끌어서 옮기고, 눌러서 고른 뒤 회전·삭제해요.</p>`);
+  box.innerHTML=html;
+  box.addEventListener('toggle',e=>{const d=e.target.closest('.lbx');if(d){opn[d.dataset.k]=d.open;lss('ca-lab-open',opn)}},true);
+  const val=k=>k==='ap'?'f/'+AP[ST.ap]:k==='sh'?'1/'+SH[ST.sh]:k==='iso'?ISO[ST.iso]:k==='nd'?ND[ST.nd][0]:k==='lAz'?(ST.lAz>0?'오른쪽 ':ST.lAz<0?'왼쪽 ':'정면 ')+Math.abs(ST.lAz)+'°':k==='lEl'?ST.lEl+'°':k==='lI'?Math.round(ST.lI*100)+'%':k==='lK'?ST.lK+'K':'';
+  const LEN={ap:AP.length,sh:SH.length,iso:ISO.length,nd:ND.length};
+  function sync(){box.querySelectorAll('[data-sv]').forEach(b=>b.textContent=val(b.dataset.sv));box.querySelectorAll('[data-sl]').forEach(i=>{if(document.activeElement!==i)i.value=ST[i.dataset.sl]});
+   box.querySelectorAll('.lchips[data-g]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',ST[g.dataset.g]===b.dataset.v)));
+   const hd=box.querySelector('#lHud');if(hd)hd.checked=ST.hud;const gd=box.querySelector('#lGuide');if(gd){gd.hidden=ST.look!=='guide';box.querySelector('#colA').value=ST.colA;box.querySelector('#colB').value=ST.colB}
+   const ps=box.querySelector('#pSel');if(ps){ps.hidden=!PROPS[SELP];if(PROPS[SELP])ps.querySelector('span').textContent='선택: '+PN[PROPS[SELP].t]}
+   const la=box.querySelector('#lAdv');if(la){const a=advice();la.textContent=a[0];la.className='ladv '+a[1]}
+   if(ON.mcam){const tb=SL.map((_,i)=>`<button type="button" data-cam="${i}" aria-pressed="${i===CUR}">CAM${i+1}${SL.length>1?`<i data-del="${i}" title="삭제">×</i>`:''}</button>`).join('');box.querySelector('#mcTabs').innerHTML=tb;box.querySelector('#mcMv').checked=MV;box.querySelector('#mcMv').disabled=SL.length<2;
+    tabs.innerHTML=SL.map((_,i)=>`<button type="button" data-cam="${i}" aria-pressed="${i===CUR}">CAM${i+1}</button>`).join('')+`<button type="button" data-tab="add" title="카메라 추가">＋</button>`+(SL.length>1?`<button type="button" data-tab="mv" aria-pressed="${MV}" title="멀티뷰">⊞</button>`:'')}}
+  box.addEventListener('click',e=>{const t=e.target.closest('button,i');if(!t)return;
+   if(t.dataset.del!==undefined){e.stopPropagation();delCam(+t.dataset.del);return}
+   if(t.dataset.cam!==undefined){go(+t.dataset.cam);return}
+   if(t.id==='mcAdd'){addCam();return}
+   if(t.id==='lAuto'){autoExpo();toast('노출을 맞췄어요');return}
+   if(t.dataset.st){const k=t.dataset.st;ST[k]=Math.max(0,Math.min(LEN[k]-1,ST[k]+(+t.dataset.d)));save();sync();req();return}
+   const g=t.closest('.lchips[data-g]');if(g){const k=g.dataset.g,v=t.dataset.v;ST[k]=v;if(k==='lp'){const p=LP[v];ST.lAz=p[2];ST.lEl=p[3];ST.lK=p[4];ST.lI=1}if(k==='place'){buildSet();if(ON.light){const m={stage:'top',cafe:'tung',street:'nat',studio:'three',base:'nat'}[v];if(m){const p=LP[m];ST.lp=m;ST.lAz=p[2];ST.lEl=p[3];ST.lK=p[4];ST.lI=1}}if(ON.expo)autoExpo()}save();sync();req();return}
+   if(t.dataset.add){addProp(t.dataset.add);return}
+   if(t.dataset.pa&&PROPS[SELP]){if(t.dataset.pa==='rot'){PROPS[SELP].r=((PROPS[SELP].r||0)+45)%360}else{PROPS.splice(SELP,1);SELP=-1}save();buildSet();sync()}});
+  box.addEventListener('input',e=>{const t=e.target;if(t.dataset.sl){ST[t.dataset.sl]=+t.value;save();sync();fast();return}if(t.id==='colA'||t.id==='colB'){ST[t.id]=t.value;save();req()}if(t.id==='lHud'){ST.hud=t.checked;save();req()}if(t.id==='mcMv'){MV=t.checked;sync();req()}});
+  box.addEventListener('change',()=>req());
+  tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();if(t.dataset.cam!==undefined)go(+t.dataset.cam);else if(t.dataset.tab==='add')addCam();else if(t.dataset.tab==='mv'){MV=!MV;sync();req()}});
+  for(const sv of[svT,svS])sv.addEventListener('click',e=>{const g=e.target.closest('.ocam');if(g)go(+g.dataset.cam);const p=e.target.closest('.prop');if(p){SELP=+p.dataset.h.slice(1);sync();req()}});
+  if(ON.set)buildSet();sync();req();
+  }
  }
 
 }
