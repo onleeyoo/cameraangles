@@ -1303,11 +1303,12 @@ function boot(){
  if(window.FEAT('space')&&window.OrbitControls){
   const lsg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
   const SP=Object.assign({items:[],cast:[]},lsg('ca-space',{}));const saveSP=()=>lss('ca-space',SP);
-  const NM={w:'여자',m:'남자',chair:'의자',table:'테이블',sofa:'소파',bed:'침대',desk:'책상',lamp:'스탠드 조명',box:'박스',tree:'나무',pine:'소나무',bush:'덤불'};
+  HEIGHT.b=1.25;HEIGHT.g=1.2;const KID=k=>k==='b'||k==='g',PER=t=>['w','m','b','g'].includes(t);
+  const NM={w:'여자',m:'남자',b:'남자아이',g:'여자아이',chair:'의자',table:'테이블',sofa:'소파',bed:'침대',desk:'책상',lamp:'스탠드 조명',box:'박스',tree:'나무',pine:'소나무',bush:'덤불'};
   const EN={chair:'a chair',table:'a table',sofa:'a sofa',bed:'a bed',desk:'a desk',lamp:'a floor lamp',box:'boxes',tree:'trees',pine:'pine trees',bush:'bushes'};
   const POSES={stand:['서기',1,'standing'],sit:['앉기',.73,'sitting'],walk:['걷기',1,'walking'],wave:['손 흔들기',1,'waving one hand'],cross:['팔짱',1,'arms crossed'],point:['가리키기',1,'pointing forward'],lie:['눕기',.2,'lying down']};
   const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
-  const MT={trunk:mat(0x7a5a3c),leaf:mat(0x5f9150),leaf2:mat(0x4f7f45),pine:mat(0x3f6e45),wood:mat(0x8a6a4c),dark:mat(0x2b2b2b),white:mat(0xf3f0ea),fab:mat(0x5b6b84),fab2:mat(0x55647b),box:mat(0x8ea3b9),skinW:mat(0xe6d2c3),skinM:mat(0xcfb9a6),topW:mat(0xf2f2f2),topM:mat(0xf0f0f0),pants:mat(0x3d5578),shoe:mat(0x2a2a2e),hair:mat(0x2a211c)};
+  const MT={trunk:mat(0x7a5a3c),leaf:mat(0x5f9150),leaf2:mat(0x4f7f45),pine:mat(0x3f6e45),wood:mat(0x8a6a4c),dark:mat(0x2b2b2b),white:mat(0xf3f0ea),fab:mat(0x5b6b84),fab2:mat(0x55647b),box:mat(0x8ea3b9),skinW:mat(0xe6d2c3),skinM:mat(0xcfb9a6),topW:mat(0xf2f2f2),topM:mat(0xf0f0f0),topB:mat(0x8fb4dd),topG:mat(0xf2b8c6),pants:mat(0x3d5578),shoe:mat(0x2a2a2e),hair:mat(0x2a211c)};
   const mesh=(geo,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o};
   const BX=(w,h,d)=>new THREE.BoxGeometry(w,h,d),CY=(r,h,s=16,r2)=>new THREE.CylinderGeometry(r,r2??r,h,s),SPH=(r)=>new THREE.IcosahedronGeometry(r,1);
   // ---- 나무·가구 ----
@@ -1326,12 +1327,12 @@ function boot(){
    if(t==='box')A(mesh(BX(.5,.5,.5),MT.box,0,.25));
    return g};
   // ---- 사람 마네킹 (자세용) ----
-  const man=(k,pose)=>{const s=HEIGHT[k]/1.77,skin=k==='m'?MT.skinM:MT.skinW,top=k==='m'?MT.topM:MT.topW,J=()=>new THREE.Group();
+  const man=(k,pose)=>{const s=HEIGHT[k]/1.77,kid=KID(k),skin=k==='m'||k==='b'?MT.skinM:MT.skinW,top=k==='b'?MT.topB:k==='g'?MT.topG:k==='m'?MT.topM:MT.topW,J=()=>new THREE.Group();
    const cap=(r,L,m)=>{const o=mesh(new THREE.CapsuleGeometry(r*s,Math.max(.01,(L-2*r)*s),6,12),m,0,-L/2*s,0);return o};
    const root=J(),hips=J();root.add(hips);hips.position.y=.95*s;{const pv=mesh(new THREE.CapsuleGeometry(.12*s,.1*s,6,12),MT.pants);pv.rotation.z=Math.PI/2;hips.add(pv)}
    const spine=J();spine.position.y=.04*s;hips.add(spine);const torso=mesh(new THREE.CapsuleGeometry(.15*s,.3*s,6,14),top,0,.27*s,0);torso.scale.set(1.05,1,.72);spine.add(torso);
-   const neck=J();neck.position.y=.54*s;spine.add(neck);neck.add(mesh(CY(.045*s,.08*s,10),skin,0,.03*s));const head=mesh(new THREE.SphereGeometry(.105*s,20,16),skin,0,.16*s);head.scale.set(.92,1.12,1);neck.add(head);
-   const hair=mesh(new THREE.SphereGeometry(.112*s,20,12,0,Math.PI*2,0,Math.PI*.55),MT.hair,0,.18*s,-.01*s);hair.scale.set(.95,1.1,1.03);neck.add(hair);if(k==='w'){const tail=mesh(new THREE.CapsuleGeometry(.07*s,.16*s,6,10),MT.hair,0,.06*s,-.08*s);neck.add(tail)}
+   const neck=J();neck.position.y=.54*s;spine.add(neck);neck.add(mesh(CY(.045*s,.08*s,10),skin,0,.03*s));const hk=kid?1.3:1,head=mesh(new THREE.SphereGeometry(.105*s*hk,20,16),skin,0,.16*s*hk);head.scale.set(.92,1.12,1);neck.add(head);
+   const hair=mesh(new THREE.SphereGeometry(.112*s*hk,20,12,0,Math.PI*2,0,Math.PI*.55),MT.hair,0,.18*s*hk,-.01*s);hair.scale.set(.95,1.1,1.03);neck.add(hair);if(k==='g'){for(const sx of[-1,1]){const pt=mesh(new THREE.CapsuleGeometry(.05*s,.14*s,6,10),MT.hair,sx*.13*s*hk,.12*s*hk,-.02*s);pt.rotation.z=sx*.5;neck.add(pt)}}if(k==='w'){const tail=mesh(new THREE.CapsuleGeometry(.07*s,.16*s,6,10),MT.hair,0,.06*s,-.08*s);neck.add(tail)}
    const limb=(par,x,y,L1,L2,r,m1,m2,end)=>{const a=J();a.position.set(x*s,y*s,0);par.add(a);a.add(cap(r,L1,m1));const b=J();b.position.y=-L1*s;a.add(b);b.add(cap(r*.85,L2,m2));const e=end();e.position.y=-L2*s;b.add(e);return[a,b]};
    const [lSh,lEl]=limb(spine,.2,.47,.3,.27,.05,top,skin,()=>mesh(new THREE.SphereGeometry(.045*s,10,8),skin));
    const [rSh,rEl]=limb(spine,-.2,.47,.3,.27,.05,top,skin,()=>mesh(new THREE.SphereGeometry(.045*s,10,8),skin));
@@ -1346,25 +1347,25 @@ function boot(){
    if(pose==='point'){rSh.rotation.x=-1.5;rSh.rotation.z=-.05;lSh.rotation.x=-.05}
    if(pose==='lie'){root.rotation.x=-Math.PI/2;root.position.y=.16*s;root.position.z=.85*s;lSh.rotation.z=.25;rSh.rotation.z=-.25}
    return root};
-  const person=(k,pose)=>{const g=new THREE.Group();if(pose&&pose!=='stand')g.add(man(k,pose));else{const src=LOADED[k];if(src)g.add(src.clone());else{g.add(man(k,'stand'));loadModel(k).then(m=>{LOADED[k]=m;rebuild()}).catch(()=>{})}}return g};
+  const person=(k,pose)=>{const g=new THREE.Group();if(KID(k)||(pose&&pose!=='stand'))g.add(man(k,pose||'stand'));else{const src=LOADED[k];if(src)g.add(src.clone());else{g.add(man(k,'stand'));loadModel(k).then(m=>{LOADED[k]=m;rebuild()}).catch(()=>{})}}return g};
   // ---- 배경: 도형 빼고 나무 ----
   const gnd=S.children.find(o=>o.isMesh&&o.geometry.type==='PlaneGeometry');S.children.filter(o=>o.isMesh&&o!==gnd).forEach(o=>o.visible=false);
   const BG=new THREE.Group();S.add(BG);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   for(let i=0;i<34;i++){const a=rnd()*Math.PI*2,d=8+rnd()*18;if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))<.75&&d<20)continue;const t=rnd()<.4?'pine':rnd()<.2?'bush':'tree',o=mkTree(t,.85+rnd()*.6);o.position.set(Math.sin(a)*d,0,Math.cos(a)*d);o.rotation.y=rnd()*6;BG.add(o)}
   // ---- 배치물 ----
   const IG=new THREE.Group();S.add(IG);
-  const mkItem=it=>it.t==='w'||it.t==='m'?person(it.t,it.pose):/tree|pine|bush/.test(it.t)?mkTree(it.t):mkFurn(it.t);
+  const mkItem=it=>PER(it.t)?person(it.t,it.pose):/tree|pine|bush/.test(it.t)?mkTree(it.t):mkFurn(it.t);
   const rebuild=()=>{IG.clear();SP.items.forEach((it,i)=>{const o=mkItem(it);o.position.set(it.x,0,it.z);o.rotation.y=(it.r||0)*D;o.userData.si=i;IG.add(o)});req()};
   const poseOf=i=>SP.cast[i]||'stand';
   window.__SP={pose:poseOf,pf:i=>POSES[poseOf(i)][1],man,
-   prEx:()=>{const out=[];const pp=ACT.map((a,i)=>poseOf(i)).filter(p=>p!=='stand');if(pp.length)out.push((ACT.length>1?'people ':'')+[...new Set(pp.map(p=>POSES[p][2]))].join(' and '));const ppl=SP.items.filter(it=>it.t==='w'||it.t==='m').length;if(ppl)out.push(`${ppl} other ${ppl>1?'people':'person'} in the scene`);const fu=[...new Set(SP.items.filter(it=>EN[it.t]&&!/tree|pine|bush/.test(it.t)).map(it=>EN[it.t]))];if(fu.length)out.push('with '+fu.join(', '));out.push('trees in the background');return out.join(', ')},
-   topEx:()=>SP.items.map(it=>{const [x,y]=tP(V(it.x,0,it.z));if(it.t==='w'||it.t==='m')return`<circle class="spi p" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6"/>`;if(/tree|pine|bush/.test(it.t))return`<circle class="spi t" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${it.t==='bush'?5:8}"/>`;return`<rect class="spi f" x="${(x-7).toFixed(1)}" y="${(y-5).toFixed(1)}" width="14" height="10" rx="2" transform="rotate(${(-(it.r||0)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')};
+   prEx:()=>{const out=[];const pp=ACT.map((a,i)=>poseOf(i)).filter(p=>p!=='stand');if(pp.length)out.push((ACT.length>1?'people ':'')+[...new Set(pp.map(p=>POSES[p][2]))].join(' and '));const ppl=SP.items.filter(it=>it.t==='w'||it.t==='m').length;if(ppl)out.push(`${ppl} other ${ppl>1?'people':'person'} in the scene`);const bb=SP.items.filter(it=>it.t==='b').length,gg=SP.items.filter(it=>it.t==='g').length;if(bb||gg)out.push([bb?`${bb>1?bb+' young boys':'a young boy'}`:'',gg?`${gg>1?gg+' young girls':'a young girl'}`:''].filter(Boolean).join(' and ')+' about 7 years old');const fu=[...new Set(SP.items.filter(it=>EN[it.t]&&!/tree|pine|bush/.test(it.t)).map(it=>EN[it.t]))];if(fu.length)out.push('with '+fu.join(', '));out.push('trees in the background');return out.join(', ')},
+   topEx:()=>SP.items.map(it=>{const [x,y]=tP(V(it.x,0,it.z));if(PER(it.t))return`<circle class="spi p" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${KID(it.t)?4.5:6}"/>`;if(/tree|pine|bush/.test(it.t))return`<circle class="spi t" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${it.t==='bush'?5:8}"/>`;return`<rect class="spi f" x="${(x-7).toFixed(1)}" y="${(y-5).toFixed(1)}" width="14" height="10" rx="2" transform="rotate(${(-(it.r||0)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')};
   rebuild();buildCast();
   // ---- 편집 화면 ----
   const ov=document.createElement('div');ov.className='spc';ov.hidden=true;
   const libBtn=(t,ic)=>`<button type="button" data-add="${t}"><i>${ic}</i>${NM[t]}</button>`;
   ov.innerHTML=`<div class="spc-top"><b>공간 설계</b><span class="spc-tip">빈 곳 끌기: 시점 회전 · 휠/두 손가락: 확대 · 우클릭 끌기: 이동 · 물건 끌기: 옮기기</span><button type="button" class="spc-done" id="spcDone">완료</button></div>
-   <div class="spc-main"><aside class="spc-lib"><h4>사람</h4>${libBtn('w','👩')}${libBtn('m','👨')}<h4>가구</h4>${['chair','table','sofa','bed','desk','lamp','box'].map(t=>libBtn(t,{chair:'🪑',table:'⚪',sofa:'🛋',bed:'🛏',desk:'▭',lamp:'💡',box:'📦'}[t])).join('')}<h4>자연</h4>${libBtn('tree','🌳')}${libBtn('pine','🌲')}${libBtn('bush','🌿')}</aside>
+   <div class="spc-main"><aside class="spc-lib"><h4>사람</h4>${libBtn('w','👩')}${libBtn('m','👨')}${libBtn('g','👧')}${libBtn('b','👦')}<h4>가구</h4>${['chair','table','sofa','bed','desk','lamp','box'].map(t=>libBtn(t,{chair:'🪑',table:'⚪',sofa:'🛋',bed:'🛏',desk:'▭',lamp:'💡',box:'📦'}[t])).join('')}<h4>자연</h4>${libBtn('tree','🌳')}${libBtn('pine','🌲')}${libBtn('bush','🌿')}</aside>
    <div class="spc-view"><canvas></canvas><div class="spc-sel" hidden><b class="spc-nm"></b><div class="spc-pose"></div><div class="spc-act"><button type="button" data-a="l" title="왼쪽으로 돌리기 (Q)">↺</button><button type="button" data-a="r" title="오른쪽으로 돌리기 (E)">↻</button><button type="button" data-a="dup">복제</button><button type="button" data-a="del" class="del">삭제</button></div></div><div class="spc-hint">왼쪽에서 사람·가구·나무를 눌러 추가하세요</div></div></div>`;
   document.body.append(ov);
   const cv=ov.querySelector('canvas'),R2=new THREE.WebGLRenderer({canvas:cv,antialias:true});R2.shadowMap.enabled=true;R2.shadowMap.type=R.shadowMap.type;R2.outputColorSpace=R.outputColorSpace;R2.toneMapping=R.toneMapping;R2.toneMappingExposure=R.toneMappingExposure;R2.setPixelRatio(Math.min(2,devicePixelRatio||1));
@@ -1377,7 +1378,7 @@ function boot(){
   let SEL=null,open=false,raf=0;
   const selObj=()=>!SEL?null:SEL.c!==undefined?CASTG.children[SEL.c]:IG.children[SEL.i];
   const selName=()=>!SEL?'':SEL.c!==undefined?`인물 ${'AB'[SEL.c]} (${NM[ACT[SEL.c].k]})`:NM[SP.items[SEL.i].t];
-  const isPerson=()=>SEL&&(SEL.c!==undefined||['w','m'].includes((SP.items[SEL.i]||{}).t));
+  const isPerson=()=>SEL&&(SEL.c!==undefined||PER((SP.items[SEL.i]||{}).t));
   const curPose=()=>SEL.c!==undefined?poseOf(SEL.c):(SP.items[SEL.i].pose||'stand');
   const selUI=()=>{const p=ov.querySelector('.spc-sel');p.hidden=!SEL;ov.querySelector('.spc-hint').hidden=!!SEL||SP.items.length>0;if(!SEL){selBox.visible=false;return}
    p.querySelector('.spc-nm').textContent=selName();p.querySelector('.spc-pose').innerHTML=isPerson()?Object.entries(POSES).map(([k,v])=>`<button type="button" data-pose="${k}" aria-pressed="${curPose()===k}">${v[0]}</button>`).join(''):'';
@@ -1387,7 +1388,7 @@ function boot(){
   const addItem=t=>{const g=gcen(),c=solve(sel,W/H,0),ca=Math.atan2(c.pos.x-g.x,c.pos.z-g.z),far=/tree|pine/.test(t)?3.6:/bed|sofa/.test(t)?2.4:1.7,n=SP.items.length;let best=null;
    for(let k=0;k<24;k++){const a=ca+Math.PI*.5+k*(Math.PI*2/24)*(k%2?1:-1)*Math.ceil(k/2)/Math.max(1,k),d=far+(k>12?.8:0),x=g.x+Math.sin(a)*d,z=g.z+Math.cos(a)*d;let da=Math.abs(Math.atan2(Math.sin(a-ca),Math.cos(a-ca)));const clear=SP.items.every(it=>Math.hypot(it.x-x,it.z-z)>(/tree|pine/.test(it.t)||/tree|pine/.test(t)?1.6:.9))&&ACT.every(q=>Math.hypot(q.x-x,q.z-z)>.8);if(da>.6&&clear){best=[x,z];break}}
    if(!best){const a=ca+Math.PI*(.6+n*.37);best=[g.x+Math.sin(a)*(far+n*.3),g.z+Math.cos(a)*(far+n*.3)]}
-   SP.items.push({t,x:+best[0].toFixed(2),z:+best[1].toFixed(2),r:t==='w'||t==='m'?Math.round(Math.atan2(g.x-best[0],g.z-best[1])/D/15)*15:0,pose:'stand'});SEL={i:SP.items.length-1};afterChange()};
+   SP.items.push({t,x:+best[0].toFixed(2),z:+best[1].toFixed(2),r:PER(t)?Math.round(Math.atan2(g.x-best[0],g.z-best[1])/D/15)*15:0,pose:'stand'});SEL={i:SP.items.length-1};afterChange()};
   const rot=d=>{if(!SEL)return;if(SEL.c!==undefined){ACT[SEL.c].r+=d*D;moveActors();selUI();req();return}const it=SP.items[SEL.i];it.r=((it.r||0)+d+360)%360;afterChange()};
   const delSel=()=>{if(!SEL||SEL.c!==undefined)return;SP.items.splice(SEL.i,1);SEL=null;afterChange()};
   const dupSel=()=>{if(!SEL||SEL.c!==undefined)return;const it={...SP.items[SEL.i]};it.x+=.6;it.z+=.4;SP.items.push(it);SEL={i:SP.items.length-1};afterChange()};
