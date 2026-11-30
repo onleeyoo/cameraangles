@@ -872,7 +872,7 @@ function boot(){
 
   // ---- 프로젝트 설정 줄 ----
   const pj=document.createElement('div');pj.className='sbpj';
-  pj.innerHTML=[['title',L2('작품명','Title'),L2('예: 엄마를 죽이는 몇 가지 방법','Project title')],['dir',L2('감독','Director'),L2('이름','Name')],['nA',L2('인물 A','Person A'),L2('이름','Name')],['nB',L2('인물 B','Person B'),L2('이름','Name')]].map(([k,l,ph])=>`<label><span>${l}</span><input data-pj="${k}" placeholder="${esc2(ph)}"></label>`).join('');
+  pj.innerHTML=[['title',L2('작품명','Title'),L2('작품 제목','Project title')],['dir',L2('감독','Director'),L2('이름','Name')],['nA',L2('인물 A','Person A'),L2('이름','Name')],['nB',L2('인물 B','Person B'),L2('이름','Name')]].map(([k,l,ph])=>`<label><span>${l}</span><input data-pj="${k}" placeholder="${esc2(ph)}"></label>`).join('');
   sb.insertBefore(pj,grid);
   pj.addEventListener('input',e=>{const k=e.target.dataset.pj;if(!k)return;PJ[k]=e.target.value;clearTimeout(pj._t);pj._t=setTimeout(()=>{save();if(k==='nA'||k==='nB')render()},350)});
   const pdfB=document.createElement('button');pdfB.className='ib dark';pdfB.id='sbPdf';pdfB.type='button';pdfB.innerHTML=`<span>${L2('PDF 콘티','PDF storyboard')}</span>`;document.getElementById('sbSheet').before(pdfB);
@@ -895,7 +895,7 @@ function boot(){
   const durTxt=l=>{const t=l.reduce((a,c)=>a+(parseFloat(c.dur)||0),0);return t?` · ${Math.round(t*10)/10}${T('secU')}`:''};
   const scSumTxt=l=>`${L2('셋업','Setup')} ${setups(l).S.length} · ${l.length} ${T('sbCuts')}${durTxt(l)}`;
   const updDur=()=>grid.querySelectorAll('.scn').forEach(h=>{const l=CUTS.filter(c=>c.scene===+h.dataset.s);h.querySelector('em').textContent=scSumTxt(l)});
-  const scHead=n=>{const s=scI(n),l=CUTS.filter(c=>c.scene===n);return `<div class="scn" data-s="${n}"><div class="snr"><b>S#${n}</b><button type="button" class="stg" data-t="dn">${s.dn}</button><button type="button" class="stg" data-t="ie">${s.ie}</button><input data-sf="loc" value="${esc2(s.loc)}" placeholder="${esc2(L2('장소 (예: 공장 사무실)','Location'))}"><em>${scSumTxt(l)}</em></div><div class="snr2"><input data-sf="sum" value="${esc2(s.sum)}" placeholder="${esc2(L2('씬 요약 한 줄','One-line scene summary'))}"><details><summary>${L2('시나리오','Script')}${s.scr?' ✓':''}</summary><textarea data-sf="scr" placeholder="${esc2(L2('이 씬의 시나리오를 붙여넣으면 PDF 오른쪽 칸에 들어가요','Paste the script — it fills the right column of the PDF'))}">${esc2(s.scr)}</textarea></details></div></div>`};
+  const scHead=n=>{const s=scI(n),l=CUTS.filter(c=>c.scene===n);return `<div class="scn" data-s="${n}"><div class="snr"><b>S#${n}</b><button type="button" class="stg" data-t="dn">${s.dn}</button><button type="button" class="stg" data-t="ie">${s.ie}</button><input data-sf="loc" value="${esc2(s.loc)}" placeholder="${esc2(L2('장소','Location'))}"><em>${scSumTxt(l)}</em></div><div class="snr2"><input data-sf="sum" value="${esc2(s.sum)}" placeholder="${esc2(L2('씬 요약 한 줄','One-line scene summary'))}"><details><summary>${L2('시나리오','Script')}${s.scr?' ✓':''}</summary><textarea data-sf="scr" placeholder="${esc2(L2('이 씬의 시나리오를 붙여넣으면 PDF 오른쪽 칸에 들어가요','Paste the script — it fills the right column of the PDF'))}">${esc2(s.scr)}</textarea></details></div></div>`};
   const render=()=>{fillScene();const sc=scenes();document.getElementById('sbN').textContent=`${sc.length} ${T('sbScenes')} · ${CUTS.length} ${T('sbCuts')}`;
    pj.querySelectorAll('[data-pj]').forEach(i=>{if(document.activeElement!==i)i.value=PJ[i.dataset.pj]||''});
    if(!CUTS.length){grid.innerHTML=`<p class="empty">${esc2(T('sbEmpty'))}</p>`;return}
