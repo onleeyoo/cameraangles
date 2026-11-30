@@ -829,7 +829,7 @@ function boot(){
  document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget,el=document.getElementById('prompt');try{await navigator.clipboard.writeText(el.textContent)}catch(_){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(_){}}toast(T('promptCopied'));window.__ev&&window.__ev('prompt_copy');const sp=b.querySelector('span');if(sp){sp.textContent=T('copied');setTimeout(()=>sp.textContent=T('copy'),1400)}});
 
  // 사람 모델 불러오기 (여자/남자, 실패하면 기본 마네킹 유지)
- const FZ0=G[0].o.map(o=>o[7]),MODELS={},FILES=window.FEAT('space')?{w:'person_rig',m:'male_rig',b:'boy_rig',g:'girl_rig'}:{w:'person',m:'male'};let cur=P;
+ const FZ0=G[0].o.map(o=>o[7]),MODELS={},FILES={w:'person',m:'male'};let cur=P;
  const b64=f=>fetch(f+'.b64.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const s=atob(t.trim()),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer});
  const loadModel=k=>MODELS[k]||(MODELS[k]=fetch(FILES[k]+'.glb').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>b64(FILES[k])).then(buf=>new Promise((ok,no)=>new window.GLTFLoader().parse(buf,'',ok,no))).then(g=>{
   const m=g.scene;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const mt=o.material;mt.roughness=1;mt.metalness=0;if(mt.map){const M=k==='m';mt.color.setScalar(M?.72:.6);mt.emissive.setRGB(1,1,1);mt.emissiveMap=mt.map;mt.emissiveIntensity=M?.4:.5;mt.map.anisotropy=8}mt.needsUpdate=true}}});
@@ -854,7 +854,7 @@ function boot(){
    si.needsUpdate=sw.needsUpdate=true;sm.userData.fixed=fixed})};
 
  const cloneM=m=>m.userData.skinned&&window.SkeletonUtils?window.SkeletonUtils.clone(m):m.clone();window.__cloneM=cloneM;
- const buildCast=()=>{CASTG.clear();HSv=Math.max(.3,...ACT.map((a,i)=>HEIGHT[a.k]*(window.__SP?window.__SP.pf(i):1)))/1.815;let wait=false;ACT.forEach((a,i)=>{const g=new THREE.Group(),src=LOADED[a.k]||(FAILED[a.k]?P:null),ps=window.__SP?window.__SP.pose(i):'stand';if(src){const c=cloneM(src);if(ps!=='stand'){if(src.userData.skinned)window.__SP.poseRig(c,a.k,ps);else{g.add(window.__SP.man(a.k,ps));c.visible=false}}g.add(c)}else if(ps!=='stand')g.add(window.__SP.man(a.k,ps));else wait=true;CASTG.add(g);a.g=g});ld.hidden=!wait;moveActors();const m0=LOADED[ACT[0].k];if(m0)G[0].o.forEach((o,i)=>{if(FZ0[i])o[7]=+(FZ0[i]/.114*m0.userData.ez).toFixed(3)})};
+ const buildCast=()=>{CASTG.clear();HSv=Math.max(.3,...ACT.map((a,i)=>HEIGHT[a.k]*(window.__SP?window.__SP.pf(i):1)))/1.815;let wait=false;ACT.forEach((a,i)=>{const g=new THREE.Group(),src=LOADED[a.k]||(FAILED[a.k]?P:null),ps=window.__SP?window.__SP.pose(i):'stand';if(ps!=='stand')g.add(window.__SP.man(a.k,ps));else if(src)g.add(cloneM(src));else wait=true;CASTG.add(g);a.g=g});ld.hidden=!wait;moveActors();const m0=LOADED[ACT[0].k];if(m0)G[0].o.forEach((o,i)=>{if(FZ0[i])o[7]=+(FZ0[i]/.114*m0.userData.ez).toFixed(3)})};
  moveActors=()=>ACT.forEach(a=>{if(a.g){a.g.position.set(a.x,0,a.z);a.g.rotation.y=a.r}});
  const setCast=v=>{sel.cast=v;const ks=CASTS[v][3],prev=ACT.length===2&&ks.length===2?ACT:null;ACT=ks.map((k,i)=>({k,x:prev?prev[i].x:(ks.length>1?(i?.42:-.42):0),z:prev?prev[i].z:0,r:prev?prev[i].r:0}));AIMP=null;buildCast();req();
   [...new Set(ks)].forEach(k=>loadModel(k).then(m=>{LOADED[k]=m;if(sel.cast===v){buildCast();req()}}).catch(e=>{console.warn(e);FAILED[k]=1;if(sel.cast===v){buildCast();req()}}))};
@@ -1379,8 +1379,8 @@ function boot(){
    if(P.hy){const hp=new THREE.Vector3();hips.getWorldPosition(hp);hp.y=P.hy*HEIGHT[k]/1.77;hips.position.copy(hips.parent.worldToLocal(hp))}
    m.updateMatrixWorld(true)};
   const person=(k,pose)=>{const g=new THREE.Group(),src=LOADED[k],p=pose||'stand';
-   if(src&&(src.userData.skinned||p==='stand')){const c=window.__cloneM(src);if(p!=='stand')poseRig(c,k,p);g.add(c)}
-   else{g.add(man(k,p));if(!src&&!FAILK[k]){FAILK[k]=1;loadModel(k).then(m=>{LOADED[k]=m;rebuild()}).catch(()=>{})}}return g};
+   if(src&&p==='stand'&&!KID(k))g.add(window.__cloneM(src));
+   else{g.add(man(k,p));if(!src&&!KID(k)&&p==='stand'&&!FAILK[k]){FAILK[k]=1;loadModel(k).then(m=>{LOADED[k]=m;rebuild()}).catch(()=>{})}}return g};
   // ---- 배경: 도형 빼고 나무 ----
   const gnd=S.children.find(o=>o.isMesh&&o.geometry.type==='PlaneGeometry');S.children.filter(o=>o.isMesh&&o!==gnd).forEach(o=>o.visible=false);
   const BG=new THREE.Group();S.add(BG);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
