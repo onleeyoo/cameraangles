@@ -271,8 +271,16 @@ body:not([data-ar="169"]) .view{background:#141518}
 .lh2 dl{display:grid;grid-template-columns:auto auto;gap:0 8px;margin:0;font-size:11px}.lh2 dt{opacity:.7}.lh2 dd{margin:0;text-align:right;font-family:ui-monospace,Menlo,monospace}
 .lh3{margin-top:6px;font-weight:700;font-size:12px;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.1)}.lh3.warn{background:rgba(242,169,59,.9);color:#1b1305}.lh3.ok{background:rgba(70,170,90,.85)}
 .view.mvon canvas{cursor:grab}.ltabs{position:absolute;left:10px;top:10px;z-index:3;display:flex;gap:4px}.ltabs button{font:800 12px "Noto Sans KR",sans-serif;height:30px;min-width:34px;padding:0 10px;border-radius:9px;border:0;background:rgba(12,13,16,.62);color:#fff;cursor:pointer}.ltabs button[aria-pressed=true]{background:#f2a93b;color:#141518}
-.lab{margin-top:14px;display:flex;flex-direction:column;gap:10px}
-.lbx{border:1px solid var(--chip);border-radius:14px;background:var(--bg)}.lbx>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:11px 14px}.lbx>summary::-webkit-details-marker{display:none}.lbx>summary b{font-size:15px}.lbx>summary small{color:var(--sub);font-size:12px;flex:1}.lbx>summary em{font-style:normal;font-size:10.5px;font-weight:800;color:#6d4ae8;background:rgba(109,74,232,.12);border-radius:6px;padding:1px 6px}
+.lab{margin-top:14px;display:flex;flex-direction:column;gap:10px}.ltabs[hidden]{display:none}
+.lpal{border:1px dashed var(--chip);border-radius:14px;padding:10px 12px;background:var(--card);transition:background .15s,border-color .15s}.lpal.over{border-color:#e5322d;background:rgba(229,50,45,.08)}.lpal-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.lpal-h b{font-size:14px}.lpal-h small{font-size:11.5px;color:var(--sub)}
+.lpal-c{display:flex;flex-wrap:wrap;gap:6px}.lchip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 6px;border-radius:10px;border:1px solid var(--chip);background:var(--bg);color:var(--sub);font-size:13px;font-weight:700;cursor:grab;user-select:none;touch-action:none}.lchip i{font-style:normal}.lchip em{font-style:normal;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--chip);color:var(--sub)}.lchip.on{color:var(--ink);border-color:var(--ink)}.lchip.on em{background:#e5322d;color:#fff}
+.lgrip{color:var(--sub);font-size:14px;cursor:grab;touch-action:none;user-select:none;padding:0 2px}.lbx>summary .lgrip{margin-right:-2px}
+.lhide{margin-left:auto;font:inherit;font-size:11.5px;font-weight:600;height:24px;padding:0 8px;border-radius:7px;border:1px solid var(--chip);background:transparent;color:var(--sub);cursor:pointer}.lhide:hover{color:var(--ink);border-color:var(--ink)}
+.llist{display:flex;flex-direction:column;gap:10px;min-height:56px}.lempty{border:2px dashed var(--chip);border-radius:14px;padding:18px;text-align:center;color:var(--sub);font-size:13px}.ldragging .llist{outline:2px dashed rgba(229,50,45,.35);outline-offset:4px;border-radius:14px}
+.lbin{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:199;padding:14px 22px;border-radius:14px;border:2px dashed #e5322d;background:var(--bg);color:#e5322d;font:700 14px "Noto Sans KR",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.2)}.lbin.over{background:#e5322d;color:#fff}
+.ldrop{height:4px;border-radius:3px;background:#e5322d}
+.lghost{position:fixed;left:0;top:0;z-index:200;pointer-events:none;background:var(--ink);color:var(--bg);font:700 13px "Noto Sans KR",sans-serif;padding:8px 12px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.lbx{border:1px solid var(--chip);border-radius:14px;background:var(--bg)}.lbx>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:11px 14px}.lbx>summary::-webkit-details-marker{display:none}.lbx>summary b{font-size:15px}.lbx>summary small{color:var(--sub);font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbx>summary em{font-style:normal;font-size:10.5px;font-weight:800;color:#6d4ae8;background:rgba(109,74,232,.12);border-radius:6px;padding:1px 6px}
 .lbx>summary::after{content:'▾';color:var(--sub);font-size:12px}.lbx[open]>summary::after{content:'▴'}
 .lbb{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
 .lchips{display:flex;flex-wrap:wrap;gap:5px}.lchips button{font:inherit;font-size:12.5px;font-weight:700;height:32px;padding:0 11px;border-radius:10px;border:1px solid var(--chip);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}.lchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lchips button i{font-style:normal;opacity:.6;font-weight:600}.lchips button i:hover{opacity:1}
@@ -1064,6 +1072,11 @@ function boot(){
   const ST=Object.assign({ap:3,sh:1,iso:2,nd:0,hud:true,lp:'nat',lAz:35,lEl:35,lI:1,lK:5600,look:'std',colA:'#e8c33a',colB:'#4a7bd1',place:'base'},lsg('ca-lab',{}));
   let PROPS=lsg('ca-props',[]),SELP=-1;
   const save=()=>{lss('ca-lab',ST);lss('ca-props',PROPS)};
+  // 메뉴 레이아웃: 어떤 기능을 어떤 순서로 보일지 (숨기면 기능도 꺼짐)
+  const AV=Object.keys(ON).filter(k=>ON[k]),LY=lsg('ca-lab-layout',null);
+  let SHOWN=AV.slice();if(LY&&Array.isArray(LY.shown)){const known=LY.known||[];SHOWN=LY.shown.filter(k=>AV.includes(k)).concat(AV.filter(k=>!known.includes(k)))}
+  const applyOn=()=>Object.keys(ON).forEach(k=>ON[k]=AV.includes(k)&&SHOWN.includes(k));applyOn();
+  const saveLy=()=>lss('ca-lab-layout',{shown:SHOWN,known:AV});
   const AP=[1.4,2,2.8,4,5.6,8,11,16],SH=[25,50,100,200,500,1000],ISO=[100,200,400,800,1600,3200,6400],ND=[['없음',0],['ND4',2],['ND8',3],['ND16',4],['ND32',5],['ND64',6]];
   // 장소: [이름, 기준 조도(lux), 프롬프트]
   const PL={base:['기본',500,''],studio:['스튜디오',650,'in a clean white photo studio'],stage:['무대',350,'on a concert stage with colored spotlights and audience silhouettes in the foreground'],cafe:['카페',250,'inside a cozy cafe with bookshelves and plants'],street:['거리 (낮)',20000,'on a sunny city street lined with buildings']};
@@ -1108,7 +1121,7 @@ function boot(){
     for(let z=-30;z<12;z+=6){put3(cyl(.09,2),M(0x6b4a33),[1.4,1,z]);put3(new THREE.SphereGeometry(.8,14,10),M(0x5f8f4e),[1.4,2.5,z]);put3(cyl(.04,4,8),M(0x3a3d42),[1.4,2,z+3]);put3(box(.5,.12,.22),bsc(0xfff6d8),[1.6,4,z+3],{cs:false})}
     put3(box(2.5,3.6,9),M(0xd23b2f),[5.4,1.9,-12])}
    // 소품
-   PG.clear();PROPS.forEach(p=>PG.add(mkProp(p)));
+   PG.clear();if(ON.set)PROPS.forEach(p=>PG.add(mkProp(p)));
    S.add(SETG,PG);req()};
   const mkProp=p=>{const g=new THREE.Group(),A=(geo,c,pos,o={})=>add(geo,M(c),pos,Object.assign({to:g},o)),box=(w,h,d)=>new THREE.BoxGeometry(w,h,d),cyl=(r,h,s=16)=>new THREE.CylinderGeometry(r,r,h,s);
    if(p.t==='chair'){A(box(.45,.05,.45),0x8a6a4c,[0,.46,0]);A(box(.45,.5,.05),0x8a6a4c,[0,.72,-.2]);for(const a of[-1,1])for(const b of[-1,1])A(cyl(.018,.45,8),0x2b2b2b,[a*.19,.22,b*.19])}
@@ -1156,7 +1169,7 @@ function boot(){
   const mvOn=()=>{const v=ON.mcam&&MV&&SL.length>1;if(view)view.classList.toggle('mvon',v);return v};
   // ---------- HUD ----------
   const view=document.querySelector('.view'),hud=document.createElement('div');hud.className='lhud';view.append(hud);
-  const tabs=document.createElement('div');tabs.className='ltabs';if(ON.mcam)view.append(tabs);
+  const tabs=document.createElement('div');tabs.className='ltabs';view.append(tabs);
   const hc=document.createElement('canvas');hc.width=96;hc.height=54;let lastSt=0,STS=null;
   const stats=o=>{const x=hc.getContext('2d',{willReadFrequently:true});x.drawImage(o,0,0,96,54);const d=x.getImageData(0,0,96,54).data,hist=new Array(48).fill(0),n=d.length/4;let sum=0,cl=0,cr=0;for(let i=0;i<d.length;i+=4){const l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];sum+=l;hist[Math.min(47,Math.floor(l/256*48))]++;if(Math.max(d[i],d[i+1],d[i+2])>=250)cl++;if(l<=8)cr++}return{avg:sum/n/255,clip:cl/n,crush:cr/n,hist}};
   const advice=()=>{const e=EV(),s=STS||{clip:0,crush:0},iso=ISO[ST.iso];
@@ -1203,17 +1216,20 @@ function boot(){
   // ---------- 오른쪽 패널 UI ----------
   const side=document.querySelector('.side'),box=document.createElement('div');box.className='lab';side.append(box);
   const opn=lsg('ca-lab-open',{});
-  const sec=(k,t,sub,body)=>`<details class="lbx" data-k="${k}"${opn[k]===false?'':' open'}><summary><b>${t}</b><small>${sub}</small><em>실험</em></summary><div class="lbb">${body}</div></details>`;
+  const sec=(k,t,sub,body)=>`<details class="lbx" data-k="${k}"${opn[k]===false?'':' open'}><summary><span class="lgrip" data-drag="${k}" title="끌어서 순서 바꾸기">⠿</span><b>${t}</b><small>${sub}</small><button type="button" class="lhide" data-hide="${k}" title="숨기기">숨기기</button></summary><div class="lbb">${body}</div></details>`;
   const chips=(g,obj)=>`<div class="lchips" data-g="${g}">${Object.entries(obj).map(([k,v])=>`<button type="button" data-v="${k}">${v[0]}</button>`).join('')}</div>`;
   const stp=(k,l)=>`<div class="lstp"><span>${l}</span><div><button type="button" data-st="${k}" data-d="-1" aria-label="${l} 내리기">−</button><b data-sv="${k}"></b><button type="button" data-st="${k}" data-d="1" aria-label="${l} 올리기">+</button></div></div>`;
   const sld=(k,l,a,b,st,u)=>`<label class="lsld"><span>${l}</span><input type="range" min="${a}" max="${b}" step="${st}" data-sl="${k}"><b data-sv="${k}"></b></label>`;
-  let html='';
-  if(ON.mcam)html+=sec('mcam','멀티캠','카메라 여러 대를 놓고 비교',`<div class="lchips" id="mcTabs"></div><div class="lrow"><button type="button" class="lbtn" id="mcAdd">＋ 카메라 추가</button><label class="lchk"><input type="checkbox" id="mcMv"> 멀티뷰</label></div><p class="lhint">카메라마다 샷·앵글·렌즈·무빙을 따로 정해요. 탑뷰·사이드뷰의 회색 카메라를 끌면 그 카메라 위치가 바로 바뀌어요. 멀티뷰에서는 화면을 좌우로 끌면 인물 주위를 돌고, 위아래로 끌면 높이가 바뀌어요.</p>`);
-  if(ON.expo)html+=sec('expo','노출','조리개·셔터·ISO·ND',`<div class="lstps">${stp('ap','조리개')}${stp('sh','셔터')}${stp('iso','ISO')}${stp('nd','ND 필터')}</div><div class="lrow"><button type="button" class="lbtn" id="lAuto">자동 노출 맞추기</button><label class="lchk"><input type="checkbox" id="lHud"> 화면에 노출 정보</label></div><p class="lhint">조리개 숫자가 작을수록 배경이 흐려지고, ISO가 높을수록 노이즈가 생겨요.</p>`);
-  if(ON.light)html+=sec('light','조명','빛 방향·높이·색온도',chips('lp',LP)+sld('lAz','방향',-180,180,5)+sld('lEl','높이',0,90,5)+sld('lI','세기',0,2,.05)+sld('lK','색온도',2700,8000,100)+`<p class="lhint">탑뷰의 ☀ 키라이트를 끌어서 방향을 바꿀 수 있어요.</p><p class="ladv" id="lAdv"></p>`);
-  if(ON.look)html+=sec('look','룩','Log · 필름룩 · AI 가이드',chips('look',LOOKS)+`<div class="lguide" id="lGuide"><label><input type="color" id="colA"> 인물 A 색</label><label><input type="color" id="colB"> 인물 B 색</label><p class="lhint">회색 블록아웃 화면이에요. 무빙 녹화로 영상을 뽑아 Seedance·Kling에 구도 가이드로 넣고, 인물 사진을 레퍼런스로 같이 넣으세요.</p></div>`);
-  if(ON.set)html+=sec('set','장소 · 소품','배경 세트와 소품 배치',chips('place',PL)+`<div class="lprops">${Object.entries(PN).map(([k,v])=>`<button type="button" data-add="${k}">＋ ${v}</button>`).join('')}</div><div class="lpsel" id="pSel"><span></span><button type="button" data-pa="rot">↻ 회전</button><button type="button" data-pa="del">삭제</button></div><p class="lhint">소품은 탑뷰에서 끌어서 옮기고, 눌러서 고른 뒤 회전·삭제해요.</p>`);
-  box.innerHTML=html;
+  const SECS={};
+  SECS.mcam=()=>sec('mcam','멀티캠','카메라 여러 대를 놓고 비교',`<div class="lchips" id="mcTabs"></div><div class="lrow"><button type="button" class="lbtn" id="mcAdd">＋ 카메라 추가</button><label class="lchk"><input type="checkbox" id="mcMv"> 멀티뷰</label></div><p class="lhint">카메라마다 샷·앵글·렌즈·무빙을 따로 정해요. 탑뷰·사이드뷰의 회색 카메라를 끌면 그 카메라 위치가 바로 바뀌어요. 멀티뷰에서는 화면을 좌우로 끌면 인물 주위를 돌고, 위아래로 끌면 높이가 바뀌어요.</p>`);
+  SECS.expo=()=>sec('expo','노출','조리개·셔터·ISO·ND',`<div class="lstps">${stp('ap','조리개')}${stp('sh','셔터')}${stp('iso','ISO')}${stp('nd','ND 필터')}</div><div class="lrow"><button type="button" class="lbtn" id="lAuto">자동 노출 맞추기</button><label class="lchk"><input type="checkbox" id="lHud"> 화면에 노출 정보</label></div><p class="lhint">조리개 숫자가 작을수록 배경이 흐려지고, ISO가 높을수록 노이즈가 생겨요.</p>`);
+  SECS.light=()=>sec('light','조명','빛 방향·높이·색온도',chips('lp',LP)+sld('lAz','방향',-180,180,5)+sld('lEl','높이',0,90,5)+sld('lI','세기',0,2,.05)+sld('lK','색온도',2700,8000,100)+`<p class="lhint">탑뷰의 ☀ 키라이트를 끌어서 방향을 바꿀 수 있어요.</p><p class="ladv" id="lAdv"></p>`);
+  SECS.look=()=>sec('look','룩','Log · 필름룩 · AI 가이드',chips('look',LOOKS)+`<div class="lguide" id="lGuide"><label><input type="color" id="colA"> 인물 A 색</label><label><input type="color" id="colB"> 인물 B 색</label><p class="lhint">회색 블록아웃 화면이에요. 무빙 녹화로 영상을 뽑아 Seedance·Kling에 구도 가이드로 넣고, 인물 사진을 레퍼런스로 같이 넣으세요.</p></div>`);
+  SECS.set=()=>sec('set','장소 · 소품','배경 세트와 소품 배치',chips('place',PL)+`<div class="lprops">${Object.entries(PN).map(([k,v])=>`<button type="button" data-add="${k}">＋ ${v}</button>`).join('')}</div><div class="lpsel" id="pSel"><span></span><button type="button" data-pa="rot">↻ 회전</button><button type="button" data-pa="del">삭제</button></div><p class="lhint">소품은 탑뷰에서 끌어서 옮기고, 눌러서 고른 뒤 회전·삭제해요.</p>`);
+  const MN={mcam:['멀티캠','🎥'],expo:['노출','◐'],light:['조명','☀'],look:['룩','🎨'],set:['장소 · 소품','🪑']};
+  const drawBox=()=>{box.innerHTML=`<div class="lpal"><div class="lpal-h"><b>기능 메뉴</b><small>끌어서 아래에 넣거나 눌러서 켜고 끄세요</small></div><div class="lpal-c">${AV.map(k=>`<div class="lchip${SHOWN.includes(k)?' on':''}" data-drag="${k}" role="button" tabindex="0" aria-pressed="${SHOWN.includes(k)}"><span class="lgrip">⠿</span><i>${MN[k][1]}</i>${MN[k][0]}<em>${SHOWN.includes(k)?'켜짐':'숨김'}</em></div>`).join('')}</div></div><div class="llist">${SHOWN.length?SHOWN.map(k=>SECS[k]()).join(''):`<div class="lempty">위 메뉴에서 기능을 끌어오세요</div>`}</div>`};
+  const relayout=()=>{applyOn();saveLy();if(!ON.mcam&&MV)MV=false;drawBox();buildSet();sync();req()};
+  drawBox();
   box.addEventListener('toggle',e=>{const d=e.target.closest('.lbx');if(d){opn[d.dataset.k]=d.open;lss('ca-lab-open',opn)}},true);
   const val=k=>k==='ap'?'f/'+AP[ST.ap]:k==='sh'?'1/'+SH[ST.sh]:k==='iso'?ISO[ST.iso]:k==='nd'?ND[ST.nd][0]:k==='lAz'?(ST.lAz>0?'오른쪽 ':ST.lAz<0?'왼쪽 ':'정면 ')+Math.abs(ST.lAz)+'°':k==='lEl'?ST.lEl+'°':k==='lI'?Math.round(ST.lI*100)+'%':k==='lK'?ST.lK+'K':'';
   const LEN={ap:AP.length,sh:SH.length,iso:ISO.length,nd:ND.length};
@@ -1222,8 +1238,26 @@ function boot(){
    const hd=box.querySelector('#lHud');if(hd)hd.checked=ST.hud;const gd=box.querySelector('#lGuide');if(gd){gd.hidden=ST.look!=='guide';box.querySelector('#colA').value=ST.colA;box.querySelector('#colB').value=ST.colB}
    const ps=box.querySelector('#pSel');if(ps){ps.hidden=!PROPS[SELP];if(PROPS[SELP])ps.querySelector('span').textContent='선택: '+PN[PROPS[SELP].t]}
    const la=box.querySelector('#lAdv');if(la){const a=advice();la.textContent=a[0];la.className='ladv '+a[1]}
-   if(ON.mcam){const tb=SL.map((_,i)=>`<button type="button" data-cam="${i}" aria-pressed="${i===CUR}">CAM${i+1}${SL.length>1?`<i data-del="${i}" title="삭제">×</i>`:''}</button>`).join('');box.querySelector('#mcTabs').innerHTML=tb;box.querySelector('#mcMv').checked=MV;box.querySelector('#mcMv').disabled=SL.length<2;
+   tabs.hidden=!ON.mcam;
+   if(ON.mcam&&box.querySelector('#mcTabs')){const tb=SL.map((_,i)=>`<button type="button" data-cam="${i}" aria-pressed="${i===CUR}">CAM${i+1}${SL.length>1?`<i data-del="${i}" title="삭제">×</i>`:''}</button>`).join('');box.querySelector('#mcTabs').innerHTML=tb;box.querySelector('#mcMv').checked=MV;box.querySelector('#mcMv').disabled=SL.length<2;
     tabs.innerHTML=SL.map((_,i)=>`<button type="button" data-cam="${i}" aria-pressed="${i===CUR}">CAM${i+1}</button>`).join('')+`<button type="button" data-tab="add">＋ 카메라</button>`+(SL.length>1?`<button type="button" data-tab="mv" aria-pressed="${MV}">${MV?'크게 보기':'⊞ 멀티뷰'}</button>`:'')}}
+  // ---- 메뉴: 끌어오기 · 순서 바꾸기 · 숨기기 (마우스·터치 공통) ----
+  let dg=null,justDragged=0;
+  const dropAt=(x,y)=>{const el=document.elementFromPoint(x,y);if(!el)return null;if(el.closest('.lpal')||el.closest('.lbin'))return{pal:1};const L=el.closest('.llist');if(!L)return null;const secs=[...L.querySelectorAll('.lbx')].filter(d=>d.dataset.k!==dg.k);let i=secs.length;for(let j=0;j<secs.length;j++){const r=secs[j].getBoundingClientRect();if(y<r.top+r.height/2){i=j;break}}return{list:1,i,secs,L}};
+  box.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-drag]');if(!g||e.target.closest('.lhide')||e.button>0)return;dg={k:g.dataset.drag,x:e.clientX,y:e.clientY,moved:false,src:g,pid:e.pointerId};if(e.target.closest('.lgrip'))e.preventDefault()});
+  box.addEventListener('pointermove',e=>{if(!dg)return;if(!dg.moved){if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)<6)return;dg.moved=true;try{box.setPointerCapture(dg.pid)}catch(_){}dg.gh=document.createElement('div');dg.gh.className='lghost';dg.gh.textContent=MN[dg.k][1]+' '+MN[dg.k][0];document.body.append(dg.gh);box.classList.add('ldragging');dg.mk=document.createElement('div');dg.mk.className='ldrop';if(SHOWN.includes(dg.k)){dg.bin=document.createElement('div');dg.bin.className='lbin';dg.bin.textContent='여기에 놓으면 숨겨져요';document.body.append(dg.bin)}}
+   const ed=80;if(e.clientY<ed){scrollBy(0,-14);side.scrollTop-=14}else if(e.clientY>innerHeight-ed-(dg.bin?70:0)){scrollBy(0,14);side.scrollTop+=14}
+   e.preventDefault();dg.gh.style.transform=`translate(${e.clientX+12}px,${e.clientY+8}px)`;const t=dropAt(e.clientX,e.clientY),hov=!!(t&&t.pal&&SHOWN.includes(dg.k));box.querySelector('.lpal').classList.toggle('over',hov);if(dg.bin)dg.bin.classList.toggle('over',hov);dg.mk.remove();
+   if(t&&t.list){if(t.secs[t.i])t.L.insertBefore(dg.mk,t.secs[t.i]);else t.L.append(dg.mk)}dg.t=t});
+  const dEnd=e=>{if(!dg)return;const d=dg;dg=null;box.classList.remove('ldragging');if(!d.moved)return;d.gh.remove();d.mk.remove();if(d.bin)d.bin.remove();justDragged=Date.now();const t=d.t;
+   if(t&&t.list){SHOWN=SHOWN.filter(k=>k!==d.k);const order=t.secs.map(s=>s.dataset.k);const before=order[t.i];const ix=before?SHOWN.indexOf(before):SHOWN.length;SHOWN.splice(ix<0?SHOWN.length:ix,0,d.k);relayout();toast(`${MN[d.k][0]} 켜짐`)}
+   else if(t&&t.pal&&SHOWN.includes(d.k)){SHOWN=SHOWN.filter(k=>k!==d.k);relayout();toast(`${MN[d.k][0]} 숨김 — 기능도 꺼져요`)}};
+  box.addEventListener('pointerup',dEnd);box.addEventListener('pointercancel',dEnd);
+  box.addEventListener('click',e=>{if(Date.now()-justDragged<300){e.preventDefault();e.stopPropagation();return}
+   const hd=e.target.closest('[data-hide]');if(hd){e.preventDefault();SHOWN=SHOWN.filter(k=>k!==hd.dataset.hide);relayout();toast(`${MN[hd.dataset.hide][0]} 숨김 — 메뉴에서 다시 켤 수 있어요`);return}
+   const ch=e.target.closest('.lchip');if(ch){const k=ch.dataset.drag;SHOWN=SHOWN.includes(k)?SHOWN.filter(x=>x!==k):[...SHOWN,k];relayout();return}
+   if(e.target.closest('.lgrip'))e.preventDefault()},true);
+  box.addEventListener('keydown',e=>{const ch=e.target.closest('.lchip');if(ch&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ch.click()}});
   box.addEventListener('click',e=>{const t=e.target.closest('button,i');if(!t)return;
    if(t.dataset.del!==undefined){e.stopPropagation();delCam(+t.dataset.del);return}
    if(t.dataset.cam!==undefined){go(+t.dataset.cam);return}
