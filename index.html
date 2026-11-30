@@ -262,7 +262,7 @@ body:not([data-ar="169"]) .view{background:#141518}
 .more{margin:0 2px}.more .cf{margin-top:6px}
 .qlab{display:flex;align-items:center;gap:10px}.pmod[hidden]{display:none}.pmod{margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;min-height:32px;padding:4px 28px 4px 10px;border-radius:10px}
 .sbg.mood .tw img{max-height:none}
-.ocam rect,.ocam path{fill:var(--sub);opacity:.75}.ocam{cursor:pointer}.ocam:hover rect,.ocam:hover path{fill:#f2a93b;opacity:1}.ocl{font:700 10px "Noto Sans KR",sans-serif;fill:var(--sub)}.ocl.cur{fill:#f2a93b}
+.ocam rect,.ocam path{fill:var(--sub);opacity:.75}.ocam{cursor:grab}.ocam:hover rect,.ocam:hover path{fill:#f2a93b;opacity:1}.ocl{font:700 10px "Noto Sans KR",sans-serif;fill:var(--sub)}.ocl.cur{fill:#f2a93b}
 .prop rect{fill:#b9a27f;stroke:var(--ink);stroke-width:1.2}.prop.on rect{fill:#f2a93b}.prop{cursor:grab}
 .lt circle:not([fill]){fill:#f3b22a;stroke:#b37b0d;stroke-width:1.2}.lt path{stroke:#e39a12;stroke-width:2;stroke-linecap:round}.lt{cursor:grab}.lray{stroke:#f3b22a;stroke-width:1.5;stroke-dasharray:3 4}
 .lhud{position:absolute;right:10px;top:10px;z-index:3;max-width:min(330px,60%);background:rgba(12,13,16,.72);color:#fff;border-radius:12px;padding:8px 10px;font:12px/1.35 "Noto Sans KR",sans-serif;pointer-events:none;backdrop-filter:blur(4px)}.lhud[hidden]{display:none}
@@ -270,7 +270,7 @@ body:not([data-ar="169"]) .view{background:#141518}
 .lh2{display:flex;gap:10px;align-items:center;margin-top:6px}.lh2 svg{width:96px;height:34px;flex:none;background:rgba(255,255,255,.06);border-radius:4px}.lh2 rect{fill:rgba(255,255,255,.85)}
 .lh2 dl{display:grid;grid-template-columns:auto auto;gap:0 8px;margin:0;font-size:11px}.lh2 dt{opacity:.7}.lh2 dd{margin:0;text-align:right;font-family:ui-monospace,Menlo,monospace}
 .lh3{margin-top:6px;font-weight:700;font-size:12px;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.1)}.lh3.warn{background:rgba(242,169,59,.9);color:#1b1305}.lh3.ok{background:rgba(70,170,90,.85)}
-.ltabs{position:absolute;left:10px;top:10px;z-index:3;display:flex;gap:4px}.ltabs button{font:800 12px "Noto Sans KR",sans-serif;height:30px;min-width:34px;padding:0 10px;border-radius:9px;border:0;background:rgba(12,13,16,.62);color:#fff;cursor:pointer}.ltabs button[aria-pressed=true]{background:#f2a93b;color:#141518}
+.view.mvon canvas{cursor:grab}.ltabs{position:absolute;left:10px;top:10px;z-index:3;display:flex;gap:4px}.ltabs button{font:800 12px "Noto Sans KR",sans-serif;height:30px;min-width:34px;padding:0 10px;border-radius:9px;border:0;background:rgba(12,13,16,.62);color:#fff;cursor:pointer}.ltabs button[aria-pressed=true]{background:#f2a93b;color:#141518}
 .lab{margin-top:14px;display:flex;flex-direction:column;gap:10px}
 .lbx{border:1px solid var(--chip);border-radius:14px;background:var(--bg)}.lbx>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:11px 14px}.lbx>summary::-webkit-details-marker{display:none}.lbx>summary b{font-size:15px}.lbx>summary small{color:var(--sub);font-size:12px;flex:1}.lbx>summary em{font-style:normal;font-size:10.5px;font-weight:800;color:#6d4ae8;background:rgba(109,74,232,.12);border-radius:6px;padding:1px 6px}
 .lbx>summary::after{content:'▾';color:var(--sub);font-size:12px}.lbx[open]>summary::after{content:'▴'}
@@ -1151,9 +1151,9 @@ function boot(){
   const withCam=(s,fn)=>{const b=cap();put(s);try{return fn()}finally{put(b)}};
   let SL=[cap()],CUR=0,MV=false;
   const go=i=>{if(i===CUR||!SL[i])return;SL[CUR]=cap();CUR=i;put(SL[i]);setT(TILT);sync();req()};
-  const addCam=()=>{if(SL.length>=4){toast('카메라는 최대 4대까지예요');return}SL[CUR]=cap();const s=cap();if(!s.free){const B=base(sel,W/H,false);s.F={az:Math.atan2(B.pos.x,B.pos.z)/D,dist:Math.max(.15,Math.hypot(B.pos.x,B.pos.z)),h:B.pos.y,ty:B.T.y,roll:B.roll};s.free=true}s.F.az+=[50,-50,100,-100][SL.length-1]||40;s.AIMP=null;s.LOOK={yaw:0,pitch:0};SL.push(s);go(SL.length-1);toast(`CAM${SL.length} 추가 — 탑뷰에서 위치를 잡아보세요`)};
+  const addCam=()=>{if(SL.length>=4){toast('카메라는 최대 4대까지예요');return}SL[CUR]=cap();const s=cap();if(!s.free){const B=base(sel,W/H,false);s.F={az:Math.atan2(B.pos.x,B.pos.z)/D,dist:Math.max(.15,Math.hypot(B.pos.x,B.pos.z)),h:B.pos.y,ty:B.T.y,roll:B.roll};s.free=true}const a0=withCam(SL[0],()=>{const B=base(sel,W/H,free);return Math.atan2(B.pos.x,B.pos.z)/D});s.F.az=a0+([55,-55,110][SL.length-1]||40);s.AIMP=null;s.LOOK={yaw:0,pitch:0};SL.push(s);MV=true;go(SL.length-1);toast(`CAM${SL.length} 추가 — 화면을 끌어서 각도를 바꿔보세요`)};
   const delCam=i=>{if(SL.length<2)return;SL[CUR]=cap();SL.splice(i,1);const n=Math.min(CUR>=i&&CUR>0?CUR-1:CUR,SL.length-1);CUR=n;put(SL[n]);setT(TILT);if(SL.length<2)MV=false;sync();req()};
-  const mvOn=()=>ON.mcam&&MV&&SL.length>1;
+  const mvOn=()=>{const v=ON.mcam&&MV&&SL.length>1;if(view)view.classList.toggle('mvon',v);return v};
   // ---------- HUD ----------
   const view=document.querySelector('.view'),hud=document.createElement('div');hud.className='lhud';view.append(hud);
   const tabs=document.createElement('div');tabs.className='ltabs';if(ON.mcam)view.append(tabs);
@@ -1190,12 +1190,12 @@ function boot(){
    if(h==='L'){const g=gcen();ST.lAz=Math.round(Math.atan2(wx-g.x,wz-g.z)/D);save();sync()}
    else{const i=+h.slice(1),pr=PROPS[i];if(!pr)return;if(SELP!==i){SELP=i;sync()}pr.x=wx;pr.z=wz;const m=PG.children[i];if(m)m.position.set(wx,0,wz);clearTimeout(drag.t);drag.t=setTimeout(save,300)}};
   const topEx=()=>{let s='';
-   if(ON.mcam&&SL.length>1){SL[CUR]=cap();SL.forEach((sl,i)=>{const c=withCam(sl,()=>solve(sel,W/H,0)),[x,y]=tP(c.pos);if(i===CUR){s+=`<text class="ocl cur" x="${(x+14).toFixed(1)}" y="${(y+22).toFixed(1)}">CAM${i+1}</text>`;return}const a=Math.atan2(c.tgt.z-c.pos.z,c.tgt.x-c.pos.x)/D;s+=`<g class="ocam" data-cam="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><circle r="18" fill="transparent"/><rect x="-10" y="-7" width="15" height="14" rx="3"/><path d="M5 -4L12 -8V8L5 4z"/></g><text class="ocl" x="${(x+12).toFixed(1)}" y="${(y-12).toFixed(1)}">CAM${i+1}</text>`})}
+   if(ON.mcam&&SL.length>1){SL[CUR]=cap();SL.forEach((sl,i)=>{const c=withCam(sl,()=>solve(sel,W/H,0)),[x,y]=tP(c.pos);if(i===CUR){s+=`<text class="ocl cur" x="${(x+14).toFixed(1)}" y="${(y+22).toFixed(1)}">CAM${i+1}</text>`;return}const a=Math.atan2(c.tgt.z-c.pos.z,c.tgt.x-c.pos.x)/D;s+=`<g class="ocam h" data-h="t" data-cam="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><circle r="18" fill="transparent"/><rect x="-10" y="-7" width="15" height="14" rx="3"/><path d="M5 -4L12 -8V8L5 4z"/></g><text class="ocl" x="${(x+12).toFixed(1)}" y="${(y-12).toFixed(1)}">CAM${i+1}</text>`})}
    if(ON.set)PROPS.forEach((p,i)=>{const [x,y]=tP(V(p.x,0,p.z));s+=`<g class="prop h${i===SELP?' on':''}" data-h="o${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-(p.r||0)).toFixed(0)})"><circle r="14" fill="transparent"/><rect x="-9" y="-6" width="18" height="12" rx="2"/></g><text class="ocl" text-anchor="middle" x="${x.toFixed(1)}" y="${(y+20).toFixed(1)}">${PN[p.t]}</text>`});
    if(ON.light){const g=gcen(),d=keyDir(),h=Math.hypot(d.x,d.z)||1,[gx,gy]=tP(V(g.x,0,g.z)),[x,y]=tP(V(g.x+d.x/h*3.2,0,g.z+d.z/h*3.2));s+=`<line class="lray" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${gy.toFixed(1)}"/><g class="lt h" data-h="L" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="18" fill="transparent"/><circle r="7"/><path d="M0 -13V-10M0 10V13M-13 0H-10M10 0H13M-9 -9L-7 -7M7 7L9 9M-9 9L-7 7M7 -7L9 -9"/></g><text class="ocl" text-anchor="middle" x="${x.toFixed(1)}" y="${(y+26).toFixed(1)}">키라이트</text>`}
    return s};
   const sideEx=()=>{let s='';
-   if(ON.mcam&&SL.length>1){SL[CUR]=cap();SL.forEach((sl,i)=>{if(i===CUR)return;const c=withCam(sl,()=>solve(sel,W/H,0)),[x,y]=sP(c.pos);s+=`<g class="ocam" data-cam="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="16" fill="transparent"/><rect x="-8" y="-6" width="14" height="12" rx="3"/></g><text class="ocl" x="${(x+10).toFixed(1)}" y="${(y-10).toFixed(1)}">CAM${i+1}</text>`})}
+   if(ON.mcam&&SL.length>1){SL[CUR]=cap();SL.forEach((sl,i)=>{if(i===CUR)return;const c=withCam(sl,()=>solve(sel,W/H,0)),[x,y]=sP(c.pos);s+=`<g class="ocam h" data-h="s" data-cam="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="16" fill="transparent"/><rect x="-8" y="-6" width="14" height="12" rx="3"/></g><text class="ocl" x="${(x+10).toFixed(1)}" y="${(y-10).toFixed(1)}">CAM${i+1}</text>`})}
    if(ON.light){const d=keyDir(),[x,y]=sP(V(Math.cos(ST.lEl*D)*3.2,1.2*HSv+Math.sin(ST.lEl*D)*3.2,0));s+=`<g class="lt" transform="translate(${Math.min(392,x).toFixed(1)} ${Math.max(14,y).toFixed(1)})"><circle r="6"/></g>`}
    return s};
   window.__LAB={frame,one,prEx,drag,topEx,sideEx,mv:mvOn,_dbg:()=>({SL,CUR,free,F:{...F}})};
@@ -1208,7 +1208,7 @@ function boot(){
   const stp=(k,l)=>`<div class="lstp"><span>${l}</span><div><button type="button" data-st="${k}" data-d="-1" aria-label="${l} 내리기">−</button><b data-sv="${k}"></b><button type="button" data-st="${k}" data-d="1" aria-label="${l} 올리기">+</button></div></div>`;
   const sld=(k,l,a,b,st,u)=>`<label class="lsld"><span>${l}</span><input type="range" min="${a}" max="${b}" step="${st}" data-sl="${k}"><b data-sv="${k}"></b></label>`;
   let html='';
-  if(ON.mcam)html+=sec('mcam','멀티캠','카메라 여러 대를 놓고 비교',`<div class="lchips" id="mcTabs"></div><div class="lrow"><button type="button" class="lbtn" id="mcAdd">＋ 카메라 추가</button><label class="lchk"><input type="checkbox" id="mcMv"> 멀티뷰</label></div><p class="lhint">카메라마다 샷·앵글·렌즈·무빙을 따로 정해요. 탑뷰의 회색 카메라를 눌러도 바뀌어요.</p>`);
+  if(ON.mcam)html+=sec('mcam','멀티캠','카메라 여러 대를 놓고 비교',`<div class="lchips" id="mcTabs"></div><div class="lrow"><button type="button" class="lbtn" id="mcAdd">＋ 카메라 추가</button><label class="lchk"><input type="checkbox" id="mcMv"> 멀티뷰</label></div><p class="lhint">카메라마다 샷·앵글·렌즈·무빙을 따로 정해요. 탑뷰·사이드뷰의 회색 카메라를 끌면 그 카메라 위치가 바로 바뀌어요. 멀티뷰에서는 화면을 좌우로 끌면 인물 주위를 돌고, 위아래로 끌면 높이가 바뀌어요.</p>`);
   if(ON.expo)html+=sec('expo','노출','조리개·셔터·ISO·ND',`<div class="lstps">${stp('ap','조리개')}${stp('sh','셔터')}${stp('iso','ISO')}${stp('nd','ND 필터')}</div><div class="lrow"><button type="button" class="lbtn" id="lAuto">자동 노출 맞추기</button><label class="lchk"><input type="checkbox" id="lHud"> 화면에 노출 정보</label></div><p class="lhint">조리개 숫자가 작을수록 배경이 흐려지고, ISO가 높을수록 노이즈가 생겨요.</p>`);
   if(ON.light)html+=sec('light','조명','빛 방향·높이·색온도',chips('lp',LP)+sld('lAz','방향',-180,180,5)+sld('lEl','높이',0,90,5)+sld('lI','세기',0,2,.05)+sld('lK','색온도',2700,8000,100)+`<p class="lhint">탑뷰의 ☀ 키라이트를 끌어서 방향을 바꿀 수 있어요.</p><p class="ladv" id="lAdv"></p>`);
   if(ON.look)html+=sec('look','룩','Log · 필름룩 · AI 가이드',chips('look',LOOKS)+`<div class="lguide" id="lGuide"><label><input type="color" id="colA"> 인물 A 색</label><label><input type="color" id="colB"> 인물 B 색</label><p class="lhint">회색 블록아웃 화면이에요. 무빙 녹화로 영상을 뽑아 Seedance·Kling에 구도 가이드로 넣고, 인물 사진을 레퍼런스로 같이 넣으세요.</p></div>`);
@@ -1223,7 +1223,7 @@ function boot(){
    const ps=box.querySelector('#pSel');if(ps){ps.hidden=!PROPS[SELP];if(PROPS[SELP])ps.querySelector('span').textContent='선택: '+PN[PROPS[SELP].t]}
    const la=box.querySelector('#lAdv');if(la){const a=advice();la.textContent=a[0];la.className='ladv '+a[1]}
    if(ON.mcam){const tb=SL.map((_,i)=>`<button type="button" data-cam="${i}" aria-pressed="${i===CUR}">CAM${i+1}${SL.length>1?`<i data-del="${i}" title="삭제">×</i>`:''}</button>`).join('');box.querySelector('#mcTabs').innerHTML=tb;box.querySelector('#mcMv').checked=MV;box.querySelector('#mcMv').disabled=SL.length<2;
-    tabs.innerHTML=SL.map((_,i)=>`<button type="button" data-cam="${i}" aria-pressed="${i===CUR}">CAM${i+1}</button>`).join('')+`<button type="button" data-tab="add" title="카메라 추가">＋</button>`+(SL.length>1?`<button type="button" data-tab="mv" aria-pressed="${MV}" title="멀티뷰">⊞</button>`:'')}}
+    tabs.innerHTML=SL.map((_,i)=>`<button type="button" data-cam="${i}" aria-pressed="${i===CUR}">CAM${i+1}</button>`).join('')+`<button type="button" data-tab="add">＋ 카메라</button>`+(SL.length>1?`<button type="button" data-tab="mv" aria-pressed="${MV}">${MV?'크게 보기':'⊞ 멀티뷰'}</button>`:'')}}
   box.addEventListener('click',e=>{const t=e.target.closest('button,i');if(!t)return;
    if(t.dataset.del!==undefined){e.stopPropagation();delCam(+t.dataset.del);return}
    if(t.dataset.cam!==undefined){go(+t.dataset.cam);return}
@@ -1236,7 +1236,14 @@ function boot(){
   box.addEventListener('input',e=>{const t=e.target;if(t.dataset.sl){ST[t.dataset.sl]=+t.value;save();sync();fast();return}if(t.id==='colA'||t.id==='colB'){ST[t.id]=t.value;save();req()}if(t.id==='lHud'){ST.hud=t.checked;save();req()}if(t.id==='mcMv'){MV=t.checked;sync();req()}});
   box.addEventListener('change',()=>req());
   tabs.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();if(t.dataset.cam!==undefined)go(+t.dataset.cam);else if(t.dataset.tab==='add')addCam();else if(t.dataset.tab==='mv'){MV=!MV;sync();req()}});
-  for(const sv of[svT,svS])sv.addEventListener('click',e=>{const g=e.target.closest('.ocam');if(g)go(+g.dataset.cam);const p=e.target.closest('.prop');if(p){SELP=+p.dataset.h.slice(1);sync();req()}});
+  for(const sv of[svT,svS])sv.addEventListener('pointerdown',e=>{const g=e.target.closest('.ocam');if(g)go(+g.dataset.cam)},{capture:true});
+  for(const sv of[svT,svS])sv.addEventListener('click',e=>{const p=e.target.closest('.prop');if(p){SELP=+p.dataset.h.slice(1);sync();req()}});
+  // 멀티뷰: 화면을 눌러 카메라 고르고, 끌어서 각도(좌우=인물 주위 회전, 위아래=높이) 바꾸기
+  let od=null;
+  main.addEventListener('pointerdown',e=>{if(!mvOn())return;e.preventDefault();e.stopImmediatePropagation();const r=main.getBoundingClientRect(),i=(e.clientX-r.left>r.width/2?1:0)+(e.clientY-r.top>r.height/2?2:0);if(!SL[i])return;go(i);toFree();main.setPointerCapture(e.pointerId);od={x:e.clientX,y:e.clientY,az:F.az,h:F.h,w:r.width/2,hh:r.height/2};dragging=1;main.style.cursor='grabbing'},{capture:true});
+  main.addEventListener('pointermove',e=>{if(!od)return;e.stopImmediatePropagation();F.az=od.az-(e.clientX-od.x)/od.w*150;F.h=Math.max(.05,Math.min(8*HSv,od.h+(e.clientY-od.y)/od.hh*2.2*HSv));fast()},{capture:true});
+  const odEnd=e=>{if(!od)return;e.stopImmediatePropagation();od=null;dragging=null;main.style.cursor='';SL[CUR]=cap();sync();req()};main.addEventListener('pointerup',odEnd,{capture:true});main.addEventListener('pointercancel',odEnd,{capture:true});
+  main.addEventListener('dblclick',e=>{if(mvOn())e.stopImmediatePropagation()},{capture:true});
   if(ON.set)buildSet();sync();req();
   }
  }
