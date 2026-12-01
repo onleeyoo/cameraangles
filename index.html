@@ -177,6 +177,7 @@ body:not([data-ar="169"]) .view{background:#141518}
 .cam rect{fill:var(--bg);stroke:var(--ink);stroke-width:2}.cam path{fill:var(--ink)}.cam .hit{fill:transparent;stroke:none}
 .rot circle:last-child{fill:var(--bg);stroke:var(--ink);stroke-width:2}.act{cursor:grab}.snap{pointer-events:none;fill:none;stroke:var(--sub);stroke-width:1.5;stroke-dasharray:3 3}.aim{stroke:var(--rec);stroke-width:2;fill:none}.ret circle:nth-child(2){fill:var(--bg);stroke:var(--rec);stroke-width:2.5}.ret path{stroke:var(--rec);stroke-width:2.5}.ret .dot{fill:var(--rec)}.rail{fill:none;stroke:var(--rec);stroke-opacity:.16;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}.boom{stroke:var(--sub);stroke-width:3;stroke-linecap:round}.rig{fill:var(--rec);font:800 10px "Noto Sans KR",sans-serif;letter-spacing:.06em}
 .prw{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.prw code{width:100%}.prmore{border:0;background:none;padding:2px 6px;font:inherit;font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.prmore:hover{color:var(--ink)}.pr:not(.open) .prmore{position:absolute;right:8px;bottom:6px;background:var(--card);border-radius:8px;padding:2px 8px;box-shadow:-14px 0 10px var(--card)}.prmore[hidden]{display:none}
+.magn{position:relative;cursor:pointer;margin-left:auto;margin-right:6px;color:var(--sub)}.magn input{position:absolute;opacity:0;width:0;height:0}.magn:has(input:checked){color:var(--rec);border-color:color-mix(in srgb,var(--rec) 40%,transparent);background:color-mix(in srgb,var(--rec) 8%,var(--bg))}.magn:has(input:focus-visible){outline:3px solid var(--rec);outline-offset:2px}.map figcaption .magn+#center{margin-left:0}
 /* modal, footer, toast */
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.modal[hidden]{display:none}
 .mbox{background:var(--bg);color:var(--ink);border-radius:28px;max-width:520px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:22px 24px 24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -411,7 +412,7 @@ html.sk .foot{background:transparent}
   <div class="ctrl">
    <div class="cg"><span class="cl">인물</span><div class="seg" id="cnt"><button data-v="1" aria-pressed="true">1인</button><button data-v="2" aria-pressed="false">2인</button></div><select id="castSel" aria-label="성별"></select></div>
    <div class="cg"><span class="cl">화면비</span><div class="seg" id="arSeg" aria-label="화면 비율"><button data-v="169" aria-pressed="true">16:9</button><button data-v="916" aria-pressed="false">9:16</button><button data-v="11" aria-pressed="false">1:1</button></div></div>
-   <div class="cg tg2"><label class="tgl"><span class="sw"><input type="checkbox" id="gdChk"><i></i></span><span><em>3분할 </em>격자</span></label><label class="tgl"><span class="sw"><input type="checkbox" class="snapChk" checked><i></i></span><span><em>도면 </em>자석 스냅</span></label></div>
+   <div class="cg tg2"><label class="tgl"><span class="sw"><input type="checkbox" id="gdChk"><i></i></span><span><em>3분할 </em>격자</span></label></div>
    <button class="ib" id="reset" type="button" title="모든 설정을 처음으로"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>초기화</span></button>
   </div>
   <article class="pcard">
@@ -425,7 +426,7 @@ html.sk .foot{background:transparent}
    </div>
   </article>
   <div class="maps">
-   <figure class="map"><figcaption><b>탑뷰</b><button class="ib sm" id="center" type="button" title="한쪽으로 옮긴 인물을 다시 가운데로"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span>가운데로</span></button></figcaption><svg id="top" viewBox="0 0 400 300"></svg></figure>
+   <figure class="map"><figcaption><b>탑뷰</b><label class="ib sm magn" title="자석 스냅: 인물·카메라를 끌 때 가운데·정면에 착 붙어요"><input type="checkbox" class="snapChk" checked><svg viewBox="0 0 24 24"><path d="M6 3v8a6 6 0 0 0 12 0V3h-4v8a2 2 0 0 1-4 0V3z"/><path d="M6 7h4M14 7h4"/></svg><span>자석</span></label><button class="ib sm" id="center" type="button" title="한쪽으로 옮긴 인물을 다시 가운데로"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span>가운데로</span></button></figcaption><svg id="top" viewBox="0 0 400 300"></svg></figure>
    <figure class="map"><figcaption><b>사이드뷰</b></figcaption><svg id="side" viewBox="0 0 400 300"></svg></figure>
   </div>
  <section class="sb" id="sb" hidden>
@@ -478,7 +479,7 @@ const S={
 '#cnt [data-v="2"]':{en:'2',ja:'2人'},
 '.ctrl .cg:nth-child(2) .cl':{en:'Ratio',ja:'画面比'},
 '.tg2 .tgl:nth-child(1)>span:last-child':{en:'<em>Rule of </em>thirds',ja:'<em>3分割</em>グリッド'},
-'.tg2 .tgl:nth-child(2)>span:last-child':{en:'<em>Diagram </em>snap',ja:'<em>図面の</em>スナップ'},
+'.magn span':{en:'Snap',ja:'スナップ'},
 '#reset span':{en:'Reset',ja:'リセット'},
 '#loading':{en:'<i></i>Loading preview…',ja:'<i></i>プレビューを読み込み中…'},
 '#recBtn span':{en:'Record move',ja:'ムーブ録画'},
@@ -1648,7 +1649,7 @@ function boot(){
 }
 window.__boot=boot;
 {const pr=document.querySelector('.pr'),c=document.getElementById('prompt'),m=pr&&pr.querySelector('.prmore');if(m){const chk=()=>{if(pr.classList.contains('open')){m.hidden=false;return}m.hidden=!(c.scrollHeight>c.clientHeight+2)};m.onclick=()=>{const o=pr.classList.toggle('open');m.textContent=o?'접기':'더보기';chk()};new MutationObserver(chk).observe(c,{childList:true,characterData:true,subtree:true});new ResizeObserver(chk).observe(c);setTimeout(chk,800)}}
-{const fitCtrl=()=>{const c=document.querySelector('.ctrl');if(!c)return;c.classList.remove('t1','t2','t3');if(innerWidth<1181)return;if(c.scrollWidth>c.clientWidth+1)c.classList.add('t1');if(c.scrollWidth>c.clientWidth+1)c.classList.add('t2');if(c.scrollWidth>c.clientWidth+1)c.classList.add('t3')};addEventListener('resize',fitCtrl);addEventListener('load',fitCtrl);setTimeout(fitCtrl,600);setTimeout(fitCtrl,2500);document.fonts&&document.fonts.ready.then(fitCtrl)}
+{const fitCtrl=()=>{const c=document.querySelector('.ctrl');if(!c)return;c.classList.remove('t1','t2','t3');if(innerWidth<1181)return;if(c.scrollWidth>c.clientWidth+1)c.classList.add('t1');if(c.scrollWidth>c.clientWidth+1)c.classList.add('t2');if(c.scrollWidth>c.clientWidth+1)c.classList.add('t3')};addEventListener('resize',fitCtrl);addEventListener('load',fitCtrl);{const c=document.querySelector('.ctrl');if(c){let lw=0;new ResizeObserver(()=>{if(c.clientWidth!==lw){lw=c.clientWidth;fitCtrl()}}).observe(c)}}setTimeout(fitCtrl,600);setTimeout(fitCtrl,2500);document.fonts&&document.fonts.ready.then(fitCtrl)}
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/"}}</script>
