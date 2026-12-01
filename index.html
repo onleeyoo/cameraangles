@@ -214,7 +214,7 @@ body:not([data-ar="169"]) .view{background:#141518}
 .nb.lang{position:relative;gap:4px;padding:0 10px 0 12px}.nb.lang select{appearance:none;border:0;background:transparent;font:inherit;font-weight:500;color:inherit;padding:0 14px 0 0;min-height:0;max-width:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 5px) 55%,calc(100% - 1px) 55%;background-size:4px 4px;background-repeat:no-repeat}.nb.lang select:focus{outline:none}
 :root[lang=ja] body{word-break:normal;line-break:strict}.nb.lang select{width:4.7em;flex:none}:root[lang=en] .nb.lang select{width:5.7em}.nb.lang select.ph{width:6.3em}:root[lang=en] #castSel{width:7.8em}.tgl em{font-style:normal}#castSel{width:6.4em;flex:none}.map figcaption .ib.sm svg{width:16px;height:16px;max-height:none;display:block;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.map figcaption .ib.sm{color:var(--ink);font-weight:500}.ib.sm{height:34px;padding:0 10px;font-size:13px;border-radius:11px}.ib.sm svg{width:16px;height:16px}.map figcaption{display:flex;justify-content:space-between;align-items:center;min-height:30px}.snapt{font-size:13px;color:var(--sub);gap:6px}.snapt .sw{width:34px;height:20px}.snapt .sw i::after{width:14px;height:14px}.snapt .sw input:checked+i::after{transform:translateX(14px)}
 @media(min-width:1181px){
- .ctrl{flex-wrap:wrap;gap:12px 22px}.ctrl .cg{flex:none}.tg2{gap:14px}
+ .ctrl{flex-wrap:nowrap;gap:12px 22px}.ctrl.t1{gap:10px 12px}.ctrl.t1 #reset span{display:none}.ctrl.t1 #reset{padding:0 11px}.ctrl.t2 .cl{display:none}.ctrl.t2 .seg button{padding:0 10px}.ctrl.t3{flex-wrap:wrap}.ctrl .cg{flex:none}.tg2{gap:14px}
 }
 @media(min-width:1181px) and (max-width:1500px){.ctrl{gap:16px}.ctrl #reset span{display:none}.ctrl #reset{padding:0 11px}}
 @media(min-width:1181px) and (max-width:1360px){.tgl em{display:none}.cl{font-size:15px}.ctrl{gap:12px}.cg{gap:8px}}
@@ -1628,6 +1628,7 @@ function boot(){
 
 }
 window.__boot=boot;
+{const fitCtrl=()=>{const c=document.querySelector('.ctrl');if(!c)return;c.classList.remove('t1','t2','t3');if(innerWidth<1181)return;if(c.scrollWidth>c.clientWidth+1)c.classList.add('t1');if(c.scrollWidth>c.clientWidth+1)c.classList.add('t2');if(c.scrollWidth>c.clientWidth+1)c.classList.add('t3')};addEventListener('resize',fitCtrl);addEventListener('load',fitCtrl);setTimeout(fitCtrl,600);setTimeout(fitCtrl,2500);document.fonts&&document.fonts.ready.then(fitCtrl)}
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/"}}</script>
