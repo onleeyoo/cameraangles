@@ -202,7 +202,7 @@ body:not([data-ar="169"]) .view{background:#141518}
 .foot[hidden]{display:none}.foot{margin-top:28px;background:light-dark(#dfe1e5,#1d1f23)}.fin p a.kko{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}.fin{max-width:1440px;margin:0 auto;padding:22px max(2.4vw,16px) calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;font-size:14px;color:var(--sub)}
 .fin>div:first-child{display:flex;flex-direction:column;gap:2px}.fin b{color:var(--ink);font-size:15px}.fin p{margin:0;flex-basis:100%;font-size:13.5px}
 .flinks{display:flex;gap:16px;flex-wrap:wrap}.flinks a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:500}.flinks svg{width:18px;height:18px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}.toast.on{opacity:1}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:400}.toast.on{opacity:1}
 
 
 /* PC 한 화면 맞춤: 컨트롤 줄 / 미리보기 카드 | 탑뷰·사이드뷰 세로 | 설정 패널 */
@@ -275,7 +275,7 @@ body:not([data-ar="169"]) .view{background:#141518}
 .more{margin:0 2px}.more .cf{margin-top:6px}
 .qlab{display:flex;align-items:center;gap:10px}.pmod[hidden]{display:none}.pmod{margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;min-height:32px;padding:4px 28px 4px 10px;border-radius:10px}
 .sbg.mood .tw img{max-height:none}
-.ocam rect,.ocam path{fill:var(--sub);opacity:.75}.ocam{cursor:grab}.ocam:hover rect,.ocam:hover path{fill:#f2a93b;opacity:1}.ocl{font:700 10px "Noto Sans KR",sans-serif;fill:var(--sub)}.ocl.cur{fill:#f2a93b}
+.ocam rect,.ocam path{fill:var(--sub);opacity:.75}.ocam{cursor:grab}.ocam:hover rect,.ocam:hover path{fill:#f2a93b;opacity:1}.ocl{font:700 10px "Noto Sans KR",sans-serif;fill:var(--sub)}.ocl.cur{fill:var(--rec,#e5322d)}
 .prop rect{fill:#b9a27f;stroke:var(--ink);stroke-width:1.2}.prop.on rect{fill:#f2a93b}.prop{cursor:grab}
 .lt circle:not([fill]){fill:#f3b22a;stroke:#b37b0d;stroke-width:1.2}.lt path{stroke:#e39a12;stroke-width:2;stroke-linecap:round}.lt{cursor:grab}.lray{stroke:#f3b22a;stroke-width:1.5;stroke-dasharray:3 4}
 .lhud{position:absolute;right:10px;top:10px;z-index:3;max-width:min(330px,60%);background:rgba(12,13,16,.72);color:#fff;border-radius:12px;padding:8px 10px;font:12px/1.35 "Noto Sans KR",sans-serif;pointer-events:none;backdrop-filter:blur(4px)}.lhud[hidden]{display:none}
@@ -815,7 +815,7 @@ function boot(){
   fast()};
  for(const sv of[svT,svS])sv.addEventListener('touchstart',e=>{if(e.target.closest('.h'))e.preventDefault()},{passive:false});
  for(const sv of[svT,svS]){
-  sv.addEventListener('pointerdown',e=>{const h=e.target.closest('.h');if(!h)return;e.preventDefault();if(h.dataset.h==='t'||h.dataset.h==='s')toFree();dragging={sv,h:h.dataset.h};sv.setPointerCapture(e.pointerId);onMove(e)});
+  sv.addEventListener('pointerdown',e=>{const h=e.target.closest('.h');if(!h)return;e.preventDefault();if(!h.dataset.cam&&window.__camLocked&&window.__camLocked()){toast('잠긴 카메라예요 — 자물쇠를 눌러 풀어주세요');return}if(h.dataset.h==='t'||h.dataset.h==='s')toFree();dragging={sv,h:h.dataset.h};sv.setPointerCapture(e.pointerId);onMove(e)});
   sv.addEventListener('pointermove',onMove);
   const end=()=>{if(dragging){dragging=null;req()}};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);
  }
@@ -1270,6 +1270,7 @@ function boot(){
   const withCam=(s,fn)=>{const b=cap();put(s);try{return fn()}finally{put(b)}};
   let SL=[cap()],CUR=0,MV=false,LK=[];const js=o=>JSON.stringify(o);
   const guard=()=>{let hit=false;LK.forEach((v,i)=>{if(!v)return;if(i===CUR){if(js(cap())!==v){put(JSON.parse(v,(k,x)=>x&&k==='AIMP'&&x.x!==undefined?new THREE.Vector3(x.x,x.y,x.z):x));setT(TILT);hit=true}}else if(SL[i]&&js(SL[i])!==v){SL[i]=JSON.parse(v,(k,x)=>x&&k==='AIMP'&&x.x!==undefined?new THREE.Vector3(x.x,x.y,x.z):x);hit=true}});if(hit){const t=performance.now();if(!guard.t||t-guard.t>1500){guard.t=t;toast('잠긴 카메라예요 — 자물쇠를 눌러 풀어주세요')}sync()}return hit};
+  window.__camLocked=()=>!!LK[CUR];
   const lockCam=i=>{SL[CUR]=cap();LK[i]=LK[i]?0:js(i===CUR?cap():SL[i]);sync();req()};
   const go=i=>{if(i===CUR||!SL[i])return;SL[CUR]=cap();CUR=i;put(SL[i]);setT(TILT);sync();req()};
   const addCam=()=>{if(SL.length>=4){toast('카메라는 최대 4대까지예요');return}SL[CUR]=cap();const s=cap();if(!s.free){const B=base(sel,W/H,false);s.F={az:Math.atan2(B.pos.x,B.pos.z)/D,dist:Math.max(.15,Math.hypot(B.pos.x,B.pos.z)),h:B.pos.y,ty:B.T.y,roll:B.roll};s.free=true}const a0=withCam(SL[0],()=>{const B=base(sel,W/H,free);return Math.atan2(B.pos.x,B.pos.z)/D});s.F.az=a0+([55,-55,110][SL.length-1]||40);s.AIMP=null;s.LOOK={yaw:0,pitch:0};SL.push(s);MV=true;go(SL.length-1);toast(`CAM${SL.length} 추가 — 화면을 끌어서 각도를 바꿔보세요`)};
@@ -1636,7 +1637,7 @@ function boot(){
   const setRot=(a)=>{const g0=a/D,m=Math.round(g0/45)*45,sn=Math.abs(g0-m)<=8;a=sn?m:Math.round(g0/5)*5;if(SEL.c!==undefined){ACT[SEL.c].r=a*D;moveActors();req()}else{const it=SP.items[SEL.i];it.r=(a+360)%360;IG.children[SEL.i].rotation.y=it.r*D}const o=selObj();if(o){ringFor(o);selBox.setFromObject(o)}angShow(a,sn)};
   cv.addEventListener('pointerdown',e=>{if(e.button>0)return;ray(e);
    if(ring.visible&&rc.intersectObject(knob,false).length){drag={rot:1};ctl.enabled=false;cv.setPointerCapture(e.pointerId);return}
-   if(camOn&&rc.intersectObject(camG,true).length){SEL={cam:1};selUI();if(!free)toFree();drag={cam:1};ctl.enabled=false;cv.setPointerCapture(e.pointerId);return}
+   if(camOn&&rc.intersectObject(camG,true).length){SEL={cam:1};selUI();if(window.__camLocked&&window.__camLocked()){toast('잠긴 카메라예요 — 자물쇠를 눌러 풀어주세요');return}if(!free)toFree();drag={cam:1};ctl.enabled=false;cv.setPointerCapture(e.pointerId);return}
    const hits=rc.intersectObjects([...CASTG.children,...IG.children],true);let hit=null;
    for(const h of hits){let q=h.object;while(q&&q.parent!==CASTG&&q.parent!==IG)q=q.parent;if(q){hit=q;break}}
    if(!hit){SEL=null;selUI();return}
